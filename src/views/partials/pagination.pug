@@ -1,0 +1,34 @@
+//- Pagination Component (Quiet 8px Controls + Single Yellow Active + Query Preservation)
+mixin pagination(currentPage, totalPages, baseUrl, queryString)
+  - var buildPageUrl = function(p) { return queryString ? `${baseUrl}?${queryString}&page=${p}` : `${baseUrl}?page=${p}`; }
+  if totalPages > 1
+    nav.flex.justify-center.mt-8(aria-label="Phân trang")
+      ul(class="flex items-center gap-1.5")
+        li
+          if currentPage > 1
+            a(class="w-9 h-9 flex items-center justify-center rounded-lg border border-white/[0.08] bg-obsidian-850 text-ink-secondary hover:text-ink-primary hover:border-white/[0.2] transition-colors"
+              href=buildPageUrl(currentPage - 1)
+            )
+              i.fas.fa-chevron-left.text-xs
+          else
+            span(class="w-9 h-9 flex items-center justify-center rounded-lg border border-white/[0.05] text-ink-muted/40 cursor-not-allowed")
+              i.fas.fa-chevron-left.text-xs
+
+        - for (var i = 1; i <= totalPages; i++)
+          li
+            if i === currentPage
+              span(class="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-500 text-obsidian-950 font-semibold text-sm tnum")= i
+            else
+              a(class="w-9 h-9 flex items-center justify-center rounded-lg border border-white/[0.08] bg-obsidian-850 text-ink-secondary hover:text-ink-primary hover:border-white/[0.2] transition-colors text-sm tnum"
+                href=buildPageUrl(i)
+              )= i
+
+        li
+          if currentPage < totalPages
+            a(class="w-9 h-9 flex items-center justify-center rounded-lg border border-white/[0.08] bg-obsidian-850 text-ink-secondary hover:text-ink-primary hover:border-white/[0.2] transition-colors"
+              href=buildPageUrl(currentPage + 1)
+            )
+              i.fas.fa-chevron-right.text-xs
+          else
+            span(class="w-9 h-9 flex items-center justify-center rounded-lg border border-white/[0.05] text-ink-muted/40 cursor-not-allowed")
+              i.fas.fa-chevron-right.text-xs

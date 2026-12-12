@@ -1,0 +1,55 @@
+extends ../layouts/admin
+
+block content
+  div(class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6")
+    div
+      h1.text-2xl.font-heading.font-medium.text-ink-primary Quản lý đơn hàng
+      p.text-sm.text-ink-secondary.mt-1 Theo dõi, xác nhận và cập nhật trạng thái đơn hàng
+
+  - var st = activeStatus || ''
+  div(class="flex items-center gap-2 overflow-x-auto pb-2 mb-6")
+    a(class=`px-4 py-2 rounded-xl text-xs whitespace-nowrap ${st === '' ? 'font-bold bg-primary-500 text-obsidian-950' : 'font-semibold bg-white/5 text-ink-secondary hover:bg-white/10 border border-white/10'}` href="/admin/orders") Tất cả (#{totalAllOrders || orders.length})
+    a(class=`px-4 py-2 rounded-xl text-xs whitespace-nowrap ${st === 'pending' ? 'font-bold bg-primary-500 text-obsidian-950' : 'font-semibold bg-white/5 text-ink-secondary hover:bg-white/10 border border-white/10'}` href="/admin/orders?status=pending") Chờ xác nhận
+    a(class=`px-4 py-2 rounded-xl text-xs whitespace-nowrap ${st === 'confirmed' ? 'font-bold bg-primary-500 text-obsidian-950' : 'font-semibold bg-white/5 text-ink-secondary hover:bg-white/10 border border-white/10'}` href="/admin/orders?status=confirmed") Đã xác nhận
+    a(class=`px-4 py-2 rounded-xl text-xs whitespace-nowrap ${st === 'shipping' ? 'font-bold bg-primary-500 text-obsidian-950' : 'font-semibold bg-white/5 text-ink-secondary hover:bg-white/10 border border-white/10'}` href="/admin/orders?status=shipping") Đang giao
+    a(class=`px-4 py-2 rounded-xl text-xs whitespace-nowrap ${st === 'completed' ? 'font-bold bg-primary-500 text-obsidian-950' : 'font-semibold bg-white/5 text-ink-secondary hover:bg-white/10 border border-white/10'}` href="/admin/orders?status=completed") Hoàn thành
+    a(class=`px-4 py-2 rounded-xl text-xs whitespace-nowrap ${st === 'cancelled' ? 'font-bold bg-primary-500 text-obsidian-950' : 'font-semibold bg-white/5 text-ink-secondary hover:bg-white/10 border border-white/10'}` href="/admin/orders?status=cancelled") Đã hủy
+
+  .glass-card.overflow-hidden
+    .table-container.border-0
+      table.data-table
+        thead
+          tr
+            th Mã đơn
+            th Khách hàng
+            th SĐT
+            th Tổng tiền
+            th Thanh toán
+            th Trạng thái
+            th Ngày đặt
+            th.text-right Thao tác
+        tbody
+          each order in orders
+            tr
+              td
+                a(class="font-bold text-primary-400 hover:underline" href=`/admin/orders/${order.id}`) ##{order.id}
+              td
+                p.font-semibold.text-ink-primary= order.recipient_name
+                p(class="text-xs text-ink-secondary truncate max-w-[200px]")= order.shipping_address
+              td.text-ink-secondary= order.recipient_phone
+              td.font-bold.text-primary-400= formatPrice(order.final_amount)
+              td
+                p.text-xs.text-ink-secondary= paymentLabels[order.payment_method] || order.payment_method
+                if order.payment_status === 'paid'
+                  span.badge-success.mt-1 Đã thanh toán
+                else if order.payment_status === 'refunded'
+                  span.badge-danger.mt-1 Đã hoàn tiền
+                else
+                  span.badge-warning.mt-1 Chưa thanh toán
+              td
+                span(class=`badge-${statusColors[order.status] || 'info'}`)= statusLabels[order.status] || order.status
+              td.text-ink-secondary= formatDate(order.created_at)
+              td.text-right
+                a.btn-ghost.btn-sm(href=`/admin/orders/${order.id}`)
+                  i.fas.fa-eye
+                  | Chi tiết

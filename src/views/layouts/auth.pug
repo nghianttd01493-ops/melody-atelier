@@ -1,0 +1,28 @@
+doctype html
+html(lang="vi" class="dark")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'MELODY • ATELIER'
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css")
+    link(rel="stylesheet" href="/css/style.css")
+  body(class="bg-obsidian-900 text-ink-primary min-h-screen flex items-center justify-center p-6")
+    div(class="w-full max-w-md mx-auto")
+      .text-center.mb-8
+        a(class="inline-block font-serif tracking-[0.24em] text-base font-medium text-primary-400 hover:text-ink-primary transition-colors" href="/")
+          | MELODY • ATELIER
+
+      div(class="bg-obsidian-850 rounded-2xl p-8 border border-white/[0.08]")
+        block content
+
+      div(class="text-center mt-6 text-sm text-ink-secondary")
+        block footer-link
+
+    #toast-container
+    if flash
+      script.
+        window.__MELODY_FLASH__ = !{JSON.stringify(flash)};
+    script(src="/js/main.js")

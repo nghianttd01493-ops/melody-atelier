@@ -1,0 +1,40 @@
+extends ../layouts/auth
+
+block content
+  h2.text-2xl.font-heading.font-medium.text-ink-primary.mb-2.text-center Tạo tài khoản
+  p.text-sm.text-ink-secondary.text-center.mb-6 Gia nhập cộng đồng nghệ sĩ MELODY • ATELIER
+
+  if error
+    div(class="mb-5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2.5")
+      i.fas.fa-circle-exclamation.shrink-0
+      span= error
+
+  form(action="/register" method="POST" data-validate)
+    .form-group
+      label.form-label Họ và tên *
+      input.form-input(type="text" name="name" value=(old && old.name ? old.name : '') placeholder="Nguyễn Văn An" required)
+    .form-group
+      label.form-label Email *
+      input.form-input(type="email" name="email" value=(old && old.email ? old.email : '') placeholder="email@domain.com" required)
+    .form-group
+      label.form-label Số điện thoại
+      input.form-input(type="tel" name="phone" value=(old && old.phone ? old.phone : '') placeholder="0901 234 567")
+    .form-group
+      label.form-label Mật khẩu *
+      .relative
+        input.form-input.pr-10(type="password" name="password" placeholder="Tối thiểu 6 ký tự" minlength="6" required)
+        button(class="password-toggle absolute right-3 top-1/2 -translate-y-1/2 text-ink-secondary hover:text-ink-primary" type="button")
+          i.fas.fa-eye
+    .form-group
+      label.form-label Xác nhận mật khẩu *
+      input.form-input(type="password" name="confirm_password" placeholder="Nhập lại mật khẩu" minlength="6" required)
+    label(class="flex items-start gap-2.5 text-xs text-ink-secondary mb-6 cursor-pointer")
+      input(class="mt-0.5 rounded bg-obsidian-900 border-white/20 text-primary-500" type="checkbox" required)
+      span Tôi đồng ý với Điều khoản dịch vụ &amp; Chính sách bảo mật.
+    button.btn-primary.w-full.btn-lg(type="submit")
+      i.fas.fa-user-plus
+      | Tạo tài khoản
+
+block footer-link
+  | Đã có tài khoản? 
+  a(class="text-primary-400 font-semibold hover:underline" href="/login") Đăng nhập ngay

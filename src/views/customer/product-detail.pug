@@ -1,0 +1,215 @@
+extends ../layouts/main
+
+block content
+  include ../partials/product-card
+  include ../partials/alert
+
+  .container.py-8
+    //- Breadcrumb
+    nav(class="flex items-center text-xs text-ink-muted mb-6 flex-wrap gap-2" aria-label="Breadcrumb")
+      a(class="hover:text-ink-primary transition-colors" href="/") Trang chủ
+      i(class="fas fa-chevron-right text-[10px]")
+      if product.category
+        a(class="hover:text-ink-primary transition-colors" href=`/category/${product.category.slug}`)= product.category.name
+        i(class="fas fa-chevron-right text-[10px]")
+      span(class="text-ink-primary font-medium truncate max-w-xs")= product.name
+
+    //- Product Main Section (Studio Photography + Interactive Sound Test + Purchase Panel)
+    div(class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16")
+      //- Left: Studio Photography & Interactive Sound Test
+      div(class="lg:col-span-7")
+        #product-3d-viewer(data-product=JSON.stringify(product))
+
+      //- Right: Product Info
+      div(class="lg:col-span-5 space-y-6")
+        div(class="rounded-2xl bg-obsidian-850 border border-white/[0.08] p-6 sm:p-8 space-y-6")
+          div
+            .flex.items-center.justify-between.gap-2.mb-2
+              if product.brand
+                span(class="text-xs font-medium text-primary-400")= product.brand.name
+              span(class="text-xs font-mono text-ink-muted tnum") SKU: #{product.sku}
+            h1(class="text-2xl sm:text-3xl font-heading font-medium text-ink-primary leading-snug")= product.name
+
+          //- Rating
+          if product.rating !== undefined
+            .flex.items-center.gap-3
+              .star-rating
+                - for (var i = 1; i <= 5; i++)
+                  if i <= Math.floor(product.rating)
+                    i.fas.fa-star.text-xs
+                  else if i - 0.5 <= product.rating
+                    i.fas.fa-star-half-alt.text-xs
+                  else
+                    i.far.fa-star.text-xs
+              span(class="text-sm font-medium text-ink-primary tnum")= product.rating.toFixed(1)
+              span(class="text-ink-muted") ·
+              a(class="text-sm text-ink-secondary hover:text-primary-400 transition-colors tnum" href="#reviews") #{product.review_count || 0} đánh giá
+
+          //- Price
+          div(class="p-4 rounded-xl bg-obsidian-950 border border-white/[0.08]")
+            .flex.items-baseline.gap-3
+              span(class="text-3xl font-heading font-medium text-primary-400 tnum")= formatPrice(product.price)
+              if product.original_price && product.original_price > product.price
+                span(class="text-sm text-ink-muted line-through tnum")= formatPrice(product.original_price)
+            div(class="flex items-center gap-2 mt-2.5")
+              if product.stock > 0
+                span(class="w-2 h-2 rounded-full bg-[#4cc38a]")
+                span(class="text-xs text-ink-secondary tnum") Còn hàng tại showroom (#{product.stock} sản phẩm)
+              else
+                span(class="w-2 h-2 rounded-full bg-[#e5484d]")
+                span(class="text-xs text-[#f28487]") Tạm hết hàng
+
+          if product.short_description || product.description
+            p(class="text-sm text-ink-secondary leading-relaxed")= product.short_description || product.description
+
+          //- Quantity + Actions
+          .space-y-4.pt-2
+            .flex.items-center.gap-4
+              label(class="text-xs text-ink-secondary") Số lượng
+              div(class="qty-selector flex items-center rounded-lg bg-obsidian-950 border border-white/[0.1] overflow-hidden")
+                button(class="qty-minus w-9 h-9 flex items-center justify-center text-ink-secondary hover:bg-white/[0.06] hover:text-ink-primary transition-colors" type="button")
+                  i.fas.fa-minus.text-xs
+                input(class="qty-input w-12 h-9 text-center bg-transparent text-ink-primary text-sm font-medium tnum focus:outline-none"
+                  type="number"
+                  value="1"
+                  min="1"
+                  data-max=product.stock || 99
+                  data-input="quantity"
+                )
+                button(class="qty-plus w-9 h-9 flex items-center justify-center text-ink-secondary hover:bg-white/[0.06] hover:text-ink-primary transition-colors" type="button")
+                  i.fas.fa-plus.text-xs
+
+            div(class="flex flex-col sm:flex-row gap-3")
+              button(class="btn-primary btn-lg flex-1"
+                type="button"
+                data-add-cart-product=JSON.stringify(product)
+                disabled=(product.stock <= 0)
+              )
+                i.fas.fa-cart-plus.text-sm
+                span Thêm vào giỏ hàng
+              button(class="btn-secondary btn-lg px-4 toggle-favorite" type="button" title="Yêu thích" data-product-id=product.id)
+                i(class=`${isFavorited ? 'fas text-primary-400' : 'far'} fa-heart text-base`)
+
+            button(class="btn-outline w-full justify-center" type="button" onclick="openModal('book-showroom-modal')")
+              i.fas.fa-calendar-check.text-xs.text-primary-400
+              span Đặt lịch thử cây đàn này tại Showroom
+
+          //- Perks
+          div(class="grid grid-cols-2 gap-3 pt-4 border-t border-white/[0.08] text-xs text-ink-secondary")
+            div(class="flex items-center gap-2")
+              i(class="fas fa-shield-halved text-primary-400")
+              span Bảo hành chính hãng 24 tháng
+            div(class="flex items-center gap-2")
+              i(class="fas fa-truck-fast text-primary-400")
+              span Giao chống sốc toàn quốc
+
+    //- Specifications & Description
+    div(class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16")
+      div(class="lg:col-span-7 rounded-2xl bg-obsidian-850 border border-white/[0.08] p-6 sm:p-8")
+        h2(class="text-xl font-heading font-medium text-ink-primary mb-4") Mô tả chi tiết
+        div(class="space-y-4 text-sm sm:text-base text-ink-secondary leading-relaxed")
+          each para in String(product.description || '').split(/\n\s*\n/).filter(Boolean)
+            p= para
+
+      div(class="lg:col-span-5 rounded-2xl bg-obsidian-850 border border-white/[0.08] p-6 sm:p-8")
+        h2(class="text-xl font-heading font-medium text-ink-primary mb-4") Thông số kỹ thuật
+        if product.specifications
+          div(class="divide-y divide-white/[0.08]")
+            each val, key in product.specifications
+              .py-3.flex.justify-between.gap-4.text-sm
+                span(class="text-ink-muted")= key
+                span(class="font-medium text-ink-primary text-right tnum")= val
+
+    //- Reviews
+    section#reviews(class="rounded-2xl bg-obsidian-850 border border-white/[0.08] p-6 sm:p-8 mb-16")
+      .flex.flex-wrap.items-center.justify-between.gap-4.mb-6
+        div
+          h2(class="text-xl font-heading font-medium text-ink-primary") Đánh giá từ khách hàng
+          p(class="text-sm text-ink-muted mt-1 tnum") #{reviews.length} nhận xét
+        if currentUser
+          button(class="btn-secondary btn-sm" type="button" onclick="document.getElementById('review-form-box').classList.toggle('hidden')")
+            | Viết đánh giá
+        else
+          a(class="btn-secondary btn-sm" href=`/login?next=/product/${product.slug}%23reviews`)
+            | Đăng nhập để đánh giá
+
+      if currentUser
+        form#review-form-box(action=`/product/${product.slug}/reviews` method="POST" class="hidden mb-6 p-5 rounded-xl bg-obsidian-950 border border-white/[0.08] space-y-4")
+          div(class="grid grid-cols-1 sm:grid-cols-3 gap-4")
+            .form-group.mb-0
+              label.form-label Số sao
+              select.form-select(name="rating")
+                option(value="5") 5 sao — Tuyệt vời
+                option(value="4") 4 sao — Rất tốt
+                option(value="3") 3 sao — Khá
+                option(value="2") 2 sao — Trung bình
+                option(value="1") 1 sao — Chưa hài lòng
+            div(class="sm:col-span-2 form-group mb-0")
+              label.form-label Nhận xét của bạn
+              input.form-input(type="text" name="comment" placeholder="Chia sẻ cảm nhận về âm sắc và độ hoàn thiện..." required)
+          .flex.justify-end
+            button.btn-primary.btn-sm(type="submit") Gửi đánh giá
+
+      if reviews.length > 0
+        div(class="grid grid-cols-1 md:grid-cols-3 gap-4")
+          each rev in reviews
+            div(class="p-5 rounded-xl bg-obsidian-950 border border-white/[0.08] space-y-3")
+              .flex.items-center.justify-between
+                div(class="flex items-center gap-2.5")
+                  div(class="w-8 h-8 rounded-lg bg-obsidian-800 border border-white/[0.1] text-primary-400 flex items-center justify-center font-medium text-xs")= rev.user.name.charAt(0)
+                  div
+                    p(class="text-sm font-medium text-ink-primary")= rev.user.name
+                    p(class="text-xs text-ink-muted tnum")= formatDate(rev.created_at)
+                .star-rating
+                  - for (var s = 1; s <= rev.rating; s++)
+                    i(class="fas fa-star text-[11px]")
+              p(class="text-sm text-ink-secondary leading-relaxed")= rev.comment
+      else
+        p(class="text-sm text-ink-muted") Chưa có đánh giá nào cho sản phẩm này. Hãy là người đầu tiên chia sẻ cảm nhận!
+
+    //- Related Products
+    section
+      h2(class="text-2xl font-heading font-medium text-ink-primary mb-6") Sản phẩm cùng danh mục
+      div(class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6")
+        each rel in relatedProducts
+          +productCard(rel)
+
+  //- Showroom Appointment Booking Modal
+  +modal('book-showroom-modal', 'Đặt lịch thử đàn tại Showroom')
+    form(action="/contact" method="POST" class="space-y-4")
+      input(type="hidden" name="subject" value=`Đặt lịch thử đàn: ${product.name} (${product.sku})`)
+      input(type="hidden" name="return_to" value=`/product/${product.slug}`)
+      div(class="p-3 rounded-xl bg-obsidian-950 border border-white/10 flex items-center gap-3")
+        div(class="w-12 h-12 rounded-lg gallery-pedestal p-1 flex items-center justify-center shrink-0")
+          img(class="gallery-pedestal-img w-full h-full object-contain" src=product.image_url alt=product.name)
+        div.min-w-0
+          p.text-sm.font-medium.text-ink-primary.truncate= product.name
+          p.text-xs.font-mono.text-primary-400= formatPrice(product.price)
+      div(class="grid grid-cols-1 sm:grid-cols-2 gap-3")
+        .form-group.mb-0
+          label.form-label Họ và tên *
+          input.form-input(type="text" name="name" value=(currentUser ? currentUser.name : '') required)
+        .form-group.mb-0
+          label.form-label Số điện thoại *
+          input.form-input(type="tel" name="phone" value=(currentUser ? currentUser.phone : '') placeholder="0901 234 567" required)
+      .form-group.mb-0
+        label.form-label Email *
+        input.form-input(type="email" name="email" value=(currentUser ? currentUser.email : '') placeholder="email@domain.com" required)
+      div(class="grid grid-cols-1 sm:grid-cols-2 gap-3")
+        .form-group.mb-0
+          label.form-label Ngày dự kiến *
+          input.form-input(type="date" name="visit_date" required)
+        .form-group.mb-0
+          label.form-label Khung giờ
+          select.form-select(name="visit_slot")
+            option(value="09:00 - 11:30") Sáng (09:00 – 11:30)
+            option(value="14:00 - 17:30") Chiều (14:00 – 17:30)
+            option(value="18:00 - 21:00") Tối (18:00 – 21:00)
+      .form-group.mb-0
+        label.form-label Ghi chú cho kỹ thuật viên
+        textarea.form-textarea(name="message" rows="2" placeholder="Ví dụ: Chuẩn bị ampli đèn hoặc dây cỡ Light để test cùng..." required) Tôi muốn đặt lịch thử trực tiếp mẫu #{product.name} tại Flagship Showroom Quận 1.
+      .flex.justify-end.gap-3.pt-2
+        button.btn-ghost(type="button" onclick="closeModal('book-showroom-modal')") Hủy
+        button.btn-primary(type="submit")
+          i.fas.fa-calendar-check
+          | Xác nhận lịch hẹn

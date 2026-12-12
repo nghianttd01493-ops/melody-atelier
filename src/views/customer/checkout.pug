@@ -1,0 +1,128 @@
+extends ../layouts/main
+
+block content
+  .container.py-8
+    nav(class="flex items-center text-xs text-ink-secondary mb-6 gap-2")
+      a(class="hover:text-primary-400" href="/") Trang chủ
+      i(class="fas fa-chevron-right text-[10px]")
+      a(class="hover:text-primary-400" href="/cart") Giỏ hàng
+      i(class="fas fa-chevron-right text-[10px]")
+      span.text-primary-300.font-semibold Thanh toán
+
+    h1(class="text-2xl sm:text-3xl font-heading font-medium text-ink-primary mb-8") Xác nhận thanh toán
+
+    form(action="/checkout" method="POST" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start")
+      div(class="lg:col-span-8 space-y-6")
+        //- Addresses
+        .glass-card.p-6
+          .flex.items-center.justify-between.mb-4
+            h2(class="font-heading font-bold text-lg text-ink-primary flex items-center gap-2")
+              i.fas.fa-map-marker-alt.text-primary-400
+              | Địa chỉ nhận hàng
+            a(class="btn-outline btn-sm" href="/addresses")
+              i.fas.fa-plus
+              | Quản lý sổ địa chỉ
+          if addresses && addresses.length > 0
+            div(class="grid grid-cols-1 md:grid-cols-2 gap-4")
+              each addr, idx in addresses
+                label(class="block p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-primary-500/50 cursor-pointer transition-colors")
+                  .flex.items-start.gap-3
+                    input(class="mt-1 text-primary-500 bg-obsidian-900 border-white/20" type="radio" name="address_id" value=addr.id checked=(addr.is_default || idx === 0))
+                    div.flex-1
+                      .flex.items-center.gap-2.mb-1
+                        span.font-bold.text-ink-primary.text-sm= addr.recipient_name
+                        if addr.is_default
+                          span.badge-primary Mặc định
+                      p.text-xs.text-ink-secondary.mb-1= addr.phone
+                      p.text-xs.text-ink-secondary.leading-relaxed= addr.address
+          else
+            div(class="space-y-4")
+              p.text-xs.text-ink-secondary Bạn chưa lưu địa chỉ nào. Vui lòng nhập thông tin giao hàng bên dưới:
+              div(class="grid grid-cols-1 sm:grid-cols-2 gap-4")
+                .form-group.mb-0
+                  label.form-label Họ tên người nhận *
+                  input.form-input(type="text" name="recipient_name" value=(currentUser ? currentUser.name : '') required)
+                .form-group.mb-0
+                  label.form-label Số điện thoại *
+                  input.form-input(type="tel" name="recipient_phone" value=(currentUser ? currentUser.phone : '') required)
+              .form-group.mb-0
+                label.form-label Địa chỉ chi tiết *
+                textarea.form-textarea(name="shipping_address" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" required)
+
+        //- Order Note
+        .glass-card.p-6
+          h2(class="font-heading font-bold text-lg text-ink-primary mb-3 flex items-center gap-2")
+            i.fas.fa-sticky-note.text-primary-400
+            | Ghi chú đơn hàng
+          textarea.form-textarea(name="note" placeholder="Ví dụ: Giao giờ hành chính, căn chỉnh dây đàn trước khi giao...")
+
+        //- Payment Method + Live VietQR Preview
+        .glass-card.p-6
+          h2(class="font-heading font-bold text-lg text-ink-primary mb-4 flex items-center gap-2")
+            i.fas.fa-credit-card.text-primary-400
+            | Phương thức thanh toán
+          div(class="grid grid-cols-1 sm:grid-cols-2 gap-4")
+            label(class="flex items-start gap-3 p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-primary-500/50 cursor-pointer")
+              input(class="mt-1 text-primary-500" type="radio" name="payment_method" value="cod" checked)
+              div
+                p.font-bold.text-ink-primary.text-sm Thanh toán khi nhận hàng (COD)
+                p.text-xs.text-ink-secondary.mt-1 Kiểm tra ngoại quan &amp; âm sắc khi nhận
+            label(class="flex items-start gap-3 p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-primary-500/50 cursor-pointer")
+              input(class="mt-1 text-primary-500" type="radio" name="payment_method" value="bank_qr")
+              div
+                p.font-bold.text-ink-primary.text-sm Chuyển khoản VietQR 24/7
+                p.text-xs.text-ink-secondary.mt-1 Quét mã QR &amp; xác nhận tức thì trên bước kế tiếp
+
+          //- VietQR Preview Box (shown when bank_qr radio selected)
+          div#vietqr-checkout-preview(class="hidden mt-5 p-5 rounded-xl bg-obsidian-950 border border-primary-500/30")
+            div(class="flex flex-col sm:flex-row items-center gap-5")
+              div(class="w-32 h-32 rounded-xl bg-[#f7f4ec] p-2 shrink-0 flex items-center justify-center" data-vietqr-render=`MELODY-PREVIEW-${total}`)
+              div(class="flex-1 space-y-2 text-xs w-full")
+                div(class="flex items-center justify-between")
+                  span(class="text-primary-400 font-semibold uppercase tracking-wider") Chuyển khoản nhanh VietQR 24/7
+                  span(class="px-2 py-0.5 rounded bg-primary-500/15 text-primary-300 font-mono") Napas 247
+                div(class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1")
+                  div
+                    span.text-ink-muted.block Ngân hàng thụ hưởng
+                    span.text-ink-primary.font-medium MB Bank (Quân Đội)
+                  div
+                    span.text-ink-muted.block Số tài khoản
+                    span.text-ink-primary.font-mono.font-semibold 1900 8868 6868
+                  div
+                    span.text-ink-muted.block Chủ tài khoản
+                    span.text-ink-primary.font-medium CONG TY MELODY ATELIER
+                  div
+                    span.text-ink-muted.block Số tiền thanh toán
+                    span.text-primary-400.font-mono.font-bold.tnum= formatPrice(total)
+                p(class="text-ink-secondary pt-1") Sau khi bấm <strong class="text-ink-primary">Hoàn tất đặt hàng</strong>, mã QR kèm mã đơn hàng chính thức và bộ đếm ngược xác nhận sẽ hiển thị ngay lập tức.
+
+      //- Sticky Summary
+      div(class="lg:col-span-4 sticky top-28")
+        div(class="glass-panel rounded-2xl p-6 space-y-5 border border-white/15")
+          h2.font-heading.font-bold.text-lg.text-ink-primary Chi tiết đơn hàng
+          .space-y-3.max-h-64.overflow-y-auto.pr-1
+            each item in cartItems
+              .flex.items-center.gap-3
+                div(class="w-14 h-14 rounded-xl gallery-pedestal p-1 border border-white/[0.08] shrink-0 flex items-center justify-center overflow-hidden")
+                  img(class="gallery-pedestal-img w-full h-full object-contain" src=item.product.image_url alt=item.product.name)
+                .flex-1.min-w-0
+                  p.text-sm.font-semibold.text-ink-primary.truncate= item.product.name
+                  p.text-xs.text-ink-secondary #{item.quantity} × #{formatPrice(item.product.price)}
+                p.text-sm.font-bold.text-primary-400= formatPrice(item.product.price * item.quantity)
+          div(class="space-y-2 text-sm pt-4 border-t border-white/10")
+            .flex.justify-between.text-ink-secondary
+              span Tạm tính
+              span.text-ink-primary= formatPrice(subtotal)
+            .flex.justify-between.text-ink-secondary
+              span Phí giao hàng
+              span.text-emerald-400= shipping > 0 ? formatPrice(shipping) : 'Miễn phí'
+            if discount > 0
+              .flex.justify-between.text-emerald-400
+                span Giảm giá (#{appliedVoucher ? appliedVoucher.code : ''})
+                span -#{formatPrice(discount)}
+            div(class="flex justify-between items-center pt-3 border-t border-white/10")
+              span.font-bold.text-ink-primary Tổng cộng
+              span.text-2xl.font-heading.font-medium.text-primary-400= formatPrice(total)
+          button.btn-primary.btn-lg.w-full(type="submit")
+            i.fas.fa-check-circle
+            | Hoàn tất đặt hàng

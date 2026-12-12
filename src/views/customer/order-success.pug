@@ -1,0 +1,103 @@
+extends ../layouts/main
+
+block content
+  - var isVietQR = order.payment_method === 'bank_qr'
+  - var isPaid = order.payment_status === 'paid'
+  - var transferMemo = `MELODY-${order.id}`
+
+  .container.py-12
+    div(class="max-w-3xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-white/15")
+      div(class="text-center mb-8")
+        div#payment-icon-wrap(class=`w-20 h-20 mx-auto mb-5 rounded-full flex items-center justify-center border ${isVietQR && !isPaid ? 'bg-primary-500/15 border-primary-500/40' : 'bg-emerald-500/20 border-emerald-500/40'}`)
+          i#payment-icon(class=`fas text-3xl ${isVietQR && !isPaid ? 'fa-qrcode text-primary-400' : 'fa-check text-emerald-400'}`)
+        span#payment-status-badge(class=`mb-3 inline-block ${isVietQR && !isPaid ? 'badge-warning' : 'badge-success'}`)
+          = isVietQR && !isPaid ? 'Chờ thanh toán VietQR' : 'Xác nhận thành công'
+        h1(class="text-2xl sm:text-3xl font-heading font-medium text-ink-primary mb-2")
+          = isVietQR && !isPaid ? 'Quét mã VietQR để hoàn tất thanh toán' : 'Đặt hàng thành công'
+        p.text-ink-secondary.text-sm
+          | Đơn hàng <span class="text-primary-400 font-bold font-mono">##{order.id}</span> đã được ghi nhận vào hệ thống MELODY • ATELIER.
+
+      //- Interactive VietQR Payment Simulation Panel
+      if isVietQR
+        div#vietqr-payment-panel(class="rounded-2xl bg-obsidian-950 border border-primary-500/30 p-6 mb-8" data-order-id=order.id data-paid=(isPaid ? '1' : '0'))
+          div(class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center")
+            div(class="md:col-span-5 flex flex-col items-center text-center")
+              div(class="p-3 rounded-2xl bg-[#f7f4ec] border-2 border-primary-500/60 shadow-elevated")
+                div(class="w-44 h-44 flex items-center justify-center" data-vietqr-render=`VIETQR|MB|190088686868|${order.final_amount}|${transferMemo}`)
+              p(class="mt-3 text-[11px] font-mono text-ink-muted") Quét bằng ứng dụng Ngân hàng / Ví điện tử
+              if !isPaid
+                div(class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/25 text-xs text-primary-300 font-mono tnum")
+                  i(class="fas fa-clock text-[10px]")
+                  span Còn lại:
+                  strong#vietqr-countdown 15:00
+
+            div(class="md:col-span-7 space-y-3 text-sm")
+              div(class="flex items-center justify-between pb-2 border-b border-white/10")
+                span.text-xs.text-ink-muted.uppercase.tracking-wider Thông tin chuyển khoản 24/7
+                span#vietqr-live-state(class=`text-xs font-medium ${isPaid ? 'text-emerald-400' : 'text-primary-400'}`)
+                  = isPaid ? '● Đã nhận thanh toán' : '● Đang chờ quét mã'
+
+              .flex.items-center.justify-between.gap-3
+                span.text-ink-secondary Ngân hàng
+                span.font-semibold.text-ink-primary MB Bank (Ngân hàng Quân Đội)
+
+              .flex.items-center.justify-between.gap-3
+                span.text-ink-secondary Chủ tài khoản
+                span.font-semibold.text-ink-primary CONG TY MELODY ATELIER
+
+              .flex.items-center.justify-between.gap-3
+                span.text-ink-secondary Số tài khoản
+                .flex.items-center.gap-2
+                  code(class="font-mono font-bold text-ink-primary") 190088686868
+                  button(class="text-xs text-primary-400 hover:text-primary-300 copy-btn" type="button" data-copy="190088686868" title="Sao chép STK")
+                    i.far.fa-copy
+
+              .flex.items-center.justify-between.gap-3
+                span.text-ink-secondary Số tiền chính xác
+                .flex.items-center.gap-2
+                  span(class="font-mono font-bold text-primary-400 tnum")= formatPrice(order.final_amount)
+                  button(class="text-xs text-primary-400 hover:text-primary-300 copy-btn" type="button" data-copy=order.final_amount title="Sao chép số tiền")
+                    i.far.fa-copy
+
+              .flex.items-center.justify-between.gap-3
+                span.text-ink-secondary Nội dung chuyển khoản
+                .flex.items-center.gap-2
+                  code(class="px-2 py-0.5 rounded bg-primary-500/15 border border-primary-500/30 font-mono font-bold text-primary-300")= transferMemo
+                  button(class="text-xs text-primary-400 hover:text-primary-300 copy-btn" type="button" data-copy=transferMemo title="Sao chép nội dung")
+                    i.far.fa-copy
+
+              div(class="pt-3 border-t border-white/10")
+                if !isPaid
+                  button#vietqr-confirm-btn(class="btn-primary w-full" type="button" data-order-id=order.id)
+                    i.fas.fa-shield-check
+                    span Tôi đã chuyển khoản (Xác nhận ngay)
+                else
+                  div(class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2")
+                    i.fas.fa-check-circle
+                    span Giao dịch VietQR đã được xác nhận thành công. Kỹ thuật viên đang chuẩn bị đàn cho bạn.
+
+      //- Order Info Summary
+      div(class="rounded-2xl bg-obsidian-950/70 border border-white/10 p-6 text-left space-y-3 text-sm mb-8")
+        .flex.justify-between
+          span.text-ink-secondary Người nhận
+          span.font-semibold.text-ink-primary= order.recipient_name
+        .flex.justify-between
+          span.text-ink-secondary Số điện thoại
+          span.font-semibold.text-ink-primary= order.recipient_phone
+        .flex.justify-between.gap-4
+          span.text-ink-secondary Địa chỉ
+          span.font-semibold.text-ink-primary.text-right= order.shipping_address
+        .flex.justify-between
+          span.text-ink-secondary Phương thức thanh toán
+          span.font-semibold.text-ink-primary= paymentLabels[order.payment_method] || order.payment_method
+        div(class="flex justify-between pt-3 border-t border-white/10")
+          span.font-bold.text-ink-primary Tổng thanh toán
+          span.text-xl.font-heading.font-medium.text-primary-400= formatPrice(order.final_amount)
+
+      div(class="flex flex-col sm:flex-row gap-3 justify-center")
+        a.btn-primary.btn-lg(href=`/orders/${order.id}`)
+          i.fas.fa-box-open
+          | Theo dõi đơn hàng
+        a.btn-glass.btn-lg(href="/products")
+          i.fas.fa-compass
+          | Tiếp tục khám phá

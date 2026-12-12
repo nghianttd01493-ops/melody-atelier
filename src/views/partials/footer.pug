@@ -1,0 +1,61 @@
+//- Footer (Deepest Ebony Black)
+footer(class="bg-obsidian-950 border-t border-white/[0.08] text-ink-secondary mt-auto")
+  .container.py-12
+    div(class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8")
+      //- About
+      div
+        a(class="inline-block font-serif tracking-[0.24em] text-sm font-medium text-primary-400 hover:text-ink-primary transition-colors mb-4" href="/")
+          | MELODY • ATELIER
+        p(class="text-sm leading-relaxed text-ink-secondary mb-5") Phân phối nhạc cụ chính hãng từ Yamaha, Fender, Gibson, Roland, Taylor và Pearl, hỗ trợ xem ảnh studio và thử âm sắc trực tiếp.
+        div(class="flex gap-2")
+          a(class="w-9 h-9 bg-obsidian-850 border border-white/[0.08] rounded-lg flex items-center justify-center text-ink-secondary hover:text-primary-400 hover:border-primary-500/40 transition-colors" href="#" aria-label="Facebook")
+            i.fab.fa-facebook-f.text-xs
+          a(class="w-9 h-9 bg-obsidian-850 border border-white/[0.08] rounded-lg flex items-center justify-center text-ink-secondary hover:text-primary-400 hover:border-primary-500/40 transition-colors" href="#" aria-label="YouTube")
+            i.fab.fa-youtube.text-xs
+          a(class="w-9 h-9 bg-obsidian-850 border border-white/[0.08] rounded-lg flex items-center justify-center text-ink-secondary hover:text-primary-400 hover:border-primary-500/40 transition-colors" href="#" aria-label="Instagram")
+            i.fab.fa-instagram.text-xs
+          a(class="w-9 h-9 bg-obsidian-850 border border-white/[0.08] rounded-lg flex items-center justify-center text-ink-secondary hover:text-primary-400 hover:border-primary-500/40 transition-colors" href="#" aria-label="TikTok")
+            i.fab.fa-tiktok.text-xs
+
+      //- Categories
+      div
+        h4(class="text-sm font-medium text-ink-primary mb-4 font-sans") Danh mục nhạc cụ
+        ul(class="space-y-2.5 text-sm")
+          each cat in categories
+            li
+              a(class="hover:text-ink-primary transition-colors" href=`/category/${cat.slug}`)= cat.name
+
+      //- Support
+      div
+        h4(class="text-sm font-medium text-ink-primary mb-4 font-sans") Dịch vụ showroom
+        ul(class="space-y-2.5 text-sm")
+          li: a(class="hover:text-ink-primary transition-colors" href="/products") Bộ sưu tập nhạc cụ
+          li: a(class="hover:text-ink-primary transition-colors" href="#") Chính sách bảo hành 24 tháng
+          li: a(class="hover:text-ink-primary transition-colors" href="#") Căn chỉnh và setup đàn miễn phí
+          li: a(class="hover:text-ink-primary transition-colors" href="#") Vận chuyển chống sốc toàn quốc
+          li: a(class="hover:text-ink-primary transition-colors" href="/contact") Đặt lịch thử đàn trực tiếp
+
+      //- Contact
+      div
+        h4(class="text-sm font-medium text-ink-primary mb-4 font-sans") Showroom
+        ul(class="space-y-3 text-sm")
+          li.flex.items-start.gap-3
+            i(class="fas fa-map-marker-alt text-xs text-ink-muted mt-1 w-4 text-center")
+            span 123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh
+          li.flex.items-start.gap-3
+            i(class="fas fa-phone-alt text-xs text-ink-muted mt-1 w-4 text-center")
+            span.tnum 0123 456 789
+          li.flex.items-start.gap-3
+            i(class="fas fa-envelope text-xs text-ink-muted mt-1 w-4 text-center")
+            span studio@melodymusic.vn
+          li.flex.items-start.gap-3
+            i(class="fas fa-clock text-xs text-ink-muted mt-1 w-4 text-center")
+            span.tnum T2 – CN: 08:30 – 21:30
+
+  div(class="border-t border-white/[0.06]")
+    div(class="container py-4 flex flex-col sm:flex-row justify-between items-center gap-3")
+      p(class="text-xs text-ink-muted") © 2026 MELODY • ATELIER
+      div(class="flex items-center gap-2 text-xs font-mono text-ink-muted")
+        span(class="px-2 py-1 rounded bg-obsidian-850 border border-white/[0.08]") Visa
+        span(class="px-2 py-1 rounded bg-obsidian-850 border border-white/[0.08]") Mastercard
+        span(class="px-2 py-1 rounded bg-obsidian-850 border border-white/[0.08]") VietQR

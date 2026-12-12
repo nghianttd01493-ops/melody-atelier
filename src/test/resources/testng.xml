@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Melody Atelier — Full Regression &amp; E2E Selenium Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.melody.config.ExtentTestNGListener"/>
+    </listeners>
+
+    <test name="1. Authentication UI Tests (Register &amp; Login)">
+        <classes>
+            <class name="com.melody.selenium.AuthSeleniumTest"/>
+        </classes>
+    </test>
+
+    <test name="2. Admin Category CRUD UI Tests">
+        <classes>
+            <class name="com.melody.selenium.AdminCategoryCrudSeleniumTest"/>
+        </classes>
+    </test>
+
+    <test name="3. Admin Product CRUD UI Tests">
+        <classes>
+            <class name="com.melody.selenium.AdminProductCrudSeleniumTest"/>
+        </classes>
+    </test>
+</suite>

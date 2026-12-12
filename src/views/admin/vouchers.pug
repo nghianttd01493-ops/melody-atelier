@@ -1,0 +1,83 @@
+extends ../layouts/admin
+include ../partials/alert
+
+block content
+  div(class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6")
+    div
+      h1.text-2xl.font-heading.font-medium.text-ink-primary Quản lý Voucher
+      p.text-sm.text-ink-secondary.mt-1 Mã ưu đãi dành cho thành viên Showroom
+    button.btn-primary(type="button" onclick="openModal('voucher-modal')")
+      i.fas.fa-plus
+      | Tạo voucher mới
+
+  .glass-card.overflow-hidden
+    .table-container.border-0
+      table.data-table
+        thead
+          tr
+            th Mã Voucher
+            th Loại giảm
+            th Giá trị
+            th Đơn tối thiểu
+            th Đã dùng
+            th Hết hạn
+            th Trạng thái
+            th.text-right Thao tác
+        tbody
+          each v in vouchers
+            - var usagePercent = Math.min(100, Math.round((v.used_count / Math.max(1, v.usage_limit)) * 100))
+            tr
+              td
+                .flex.items-center.gap-2
+                  code(class="px-2.5 py-1 rounded-lg bg-primary-500/15 text-primary-300 border border-primary-500/30 font-mono font-bold")= v.code
+                  button(class="text-ink-secondary hover:text-primary-400 copy-btn" type="button" data-copy=v.code)
+                    i.far.fa-copy.text-xs
+              td
+                if v.discount_type === 'percentage'
+                  span.badge-info Phần trăm (%)
+                else
+                  span.badge-primary Số tiền
+              td.font-bold.text-primary-400= v.discount_type === 'percentage' ? `${v.discount_value}%` : formatPrice(v.discount_value)
+              td.text-ink-secondary= formatPrice(v.min_order_value)
+              td
+                .w-28
+                  .flex.justify-between.text-xs.mb-1
+                    span.text-ink-primary #{v.used_count}/#{v.usage_limit}
+                    span.text-ink-secondary #{usagePercent}%
+                  div(class="w-full bg-white/10 rounded-full h-1.5")
+                    div(class="bg-primary-500 h-1.5 rounded-full" style=`width: ${usagePercent}%`)
+              td.text-ink-secondary= formatDate(v.expires_at)
+              td
+                button(class=`cursor-pointer voucher-status-btn ${v.status === 'active' ? 'badge-success' : 'badge-danger'}` type="button" data-voucher-id=v.id title="Nhấn để bật/tắt")
+                  = v.status === 'active' ? 'Kích hoạt' : 'Tạm ngưng'
+              td.text-right
+                button.btn-ghost.btn-sm.text-rose-400.delete-btn(type="button" data-name=v.code data-delete-url=`/admin/vouchers/${v.id}`)
+                  i.fas.fa-trash
+
+  +modal('voucher-modal', 'Tạo Voucher mới')
+    form(action="/admin/vouchers" method="POST")
+      .form-group
+        label.form-label Mã giảm giá *
+        input.form-input.font-mono.uppercase(type="text" name="code" placeholder="VD: MELODY20" required)
+      .grid.grid-cols-2.gap-4
+        .form-group
+          label.form-label Loại giảm
+          select.form-select(name="discount_type")
+            option(value="percentage") Phần trăm (%)
+            option(value="fixed") Số tiền cố định (đ)
+        .form-group
+          label.form-label Giá trị giảm *
+          input.form-input(type="number" name="discount_value" placeholder="10" min="1" required)
+      .grid.grid-cols-2.gap-4
+        .form-group
+          label.form-label Đơn tối thiểu (đ)
+          input.form-input(type="number" name="min_order_value" value="0" min="0")
+        .form-group
+          label.form-label Số lượt sử dụng
+          input.form-input(type="number" name="usage_limit" value="100" min="1")
+      .form-group
+        label.form-label Ngày hết hạn
+        input.form-input(type="date" name="expires_at" value="2026-12-31")
+      .flex.justify-end.gap-3.mt-4
+        button.btn-ghost(type="button" onclick="closeModal('voucher-modal')") Hủy
+        button.btn-primary(type="submit") Lưu voucher

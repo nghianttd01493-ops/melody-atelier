@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: melody-atelier
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node src/app.js
+    envVars:
+      - key: NODE_VERSION
+        value: 24.11.0
+      - key: NODE_ENV
+        value: production
+      - key: DB_CLIENT
+        value: sqlite
+      - key: DB_SQLITE_PATH
+        value: database/melody_music.sqlite
+      - key: SESSION_SECRET
+        generateValue: true

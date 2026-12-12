@@ -1,0 +1,58 @@
+extends ../layouts/admin
+
+block content
+  div(class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6")
+    div
+      h1.text-2xl.font-heading.font-medium.text-ink-primary Quản lý đánh giá sản phẩm
+      p.text-sm.text-ink-secondary.mt-1 Theo dõi phản hồi thực tế của khách hàng và tự động cập nhật điểm sao nhạc cụ
+
+  form.glass-card.p-4.mb-6(action="/admin/reviews" method="GET")
+    div(class="grid grid-cols-1 md:grid-cols-4 gap-3")
+      div(class="md:col-span-2 relative")
+        input.form-input.pl-10(type="search" name="q" value=(searchQuery || '') placeholder="Tìm theo tên đàn, khách hàng hoặc nội dung...")
+        i(class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted")
+      select.form-select(name="rating")
+        option(value="") Tất cả số sao
+        each s in [5, 4, 3, 2, 1]
+          option(value=s selected=(Number(activeRating) === s)) #{s} sao
+      button.btn-primary(type="submit") Lọc đánh giá
+
+  .glass-card.overflow-hidden
+    if !reviews || reviews.length === 0
+      div(class="p-12 text-center text-sm text-ink-secondary") Không có đánh giá nào khớp bộ lọc.
+    else
+      .table-container.border-0
+        table.data-table
+          thead
+            tr
+              th Sản phẩm
+              th Khách hàng
+              th Xếp hạng
+              th Nội dung nhận xét
+              th Ngày gửi
+              th.text-right Thao tác
+          tbody
+            each rev in reviews
+              tr
+                td
+                  a(class="flex items-center gap-3 hover:text-primary-400 transition-colors" href=`/product/${rev.product.slug}` target="_blank")
+                    div(class="w-11 h-11 rounded-xl gallery-pedestal p-1 border border-white/[0.08] shrink-0 flex items-center justify-center overflow-hidden")
+                      img(class="gallery-pedestal-img w-full h-full object-contain" src=rev.product.image_url alt=rev.product.name)
+                    span.font-semibold.text-ink-primary.text-sm= rev.product.name
+                td
+                  p.font-medium.text-ink-primary.text-sm= rev.user.name
+                  if rev.user.email
+                    p.text-xs.text-ink-muted= rev.user.email
+                td
+                  .star-rating.whitespace-nowrap
+                    - for (var i = 1; i <= 5; i++)
+                      if i <= rev.rating
+                        i(class="fas fa-star text-xs")
+                      else
+                        i(class="far fa-star text-xs opacity-40")
+                td
+                  p(class="text-xs text-ink-secondary max-w-md leading-relaxed")= rev.comment
+                td.text-xs.text-ink-secondary.tnum= formatDate(rev.created_at)
+                td.text-right
+                  button.btn-ghost.btn-sm.text-rose-400.delete-btn(type="button" data-name=`đánh giá của ${rev.user.name}` data-delete-url=`/admin/reviews/${rev.id}` title="Xóa đánh giá")
+                    i.fas.fa-trash

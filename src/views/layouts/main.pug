@@ -1,0 +1,33 @@
+doctype html
+html(lang="vi" class="dark")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'MELODY • ATELIER — Showroom Nhạc Cụ'
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css")
+    link(rel="stylesheet" href="/css/style.css")
+  body(class="min-h-screen flex flex-col bg-obsidian-900 text-ink-primary")
+    //- Analog Film Grain Texture Overlay
+    .film-grain-overlay(aria-hidden="true")
+    block header
+      include ../partials/header
+
+    main.flex-1
+      block content
+
+    block footer
+      include ../partials/footer
+
+    //- React Interactive Overlays
+    #cart-drawer-root
+    #toast-container
+    if flash
+      script.
+        window.__MELODY_FLASH__ = !{JSON.stringify(flash)};
+
+    script(src="/js/main.js")
+    script(src="/js/melody-3d.js")
+    block scripts

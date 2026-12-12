@@ -1,0 +1,42 @@
+extends ../layouts/main
+
+block content
+  include ../partials/product-card
+  include ../partials/alert
+
+  .container.py-8
+    div(class="grid grid-cols-1 lg:grid-cols-12 gap-8")
+      aside(class="lg:col-span-3")
+        .glass-card.p-5.sticky.top-28
+          div(class="flex items-center gap-3 pb-5 mb-4 border-b border-white/10")
+            div(class="w-11 h-11 rounded-xl bg-obsidian-800 border border-white/[0.12] text-primary-400 font-medium text-base flex items-center justify-center")= currentUser.name.charAt(0)
+            div.min-w-0
+              p.font-heading.font-bold.text-ink-primary.truncate= currentUser.name
+              p.text-xs.text-ink-secondary.truncate= currentUser.email
+          nav.space-y-1
+            a.sidebar-link(href="/profile")
+              i.fas.fa-user.w-5.text-center
+              span Thông tin cá nhân
+            a.sidebar-link(href="/addresses")
+              i.fas.fa-map-marker-alt.w-5.text-center
+              span Địa chỉ nhận hàng
+            a.sidebar-link(href="/orders")
+              i.fas.fa-box.w-5.text-center
+              span Đơn hàng của tôi
+            a.sidebar-link.active(href="/favorites")
+              i.fas.fa-heart.w-5.text-center
+              span Sản phẩm yêu thích
+
+      div(class="lg:col-span-9 space-y-6")
+        .flex.items-center.justify-between
+          h1.text-2xl.font-heading.font-medium.text-ink-primary Sản phẩm yêu thích
+          span.badge-primary #{favorites.length} sản phẩm
+
+        if !favorites || favorites.length === 0
+          .glass-card
+            +emptyState('fa-heart', 'Chưa có sản phẩm yêu thích', 'Hãy thả tim những nhạc cụ bạn ấn tượng trong Showroom 3D.')
+              a.btn-primary(href="/products") Khám phá ngay
+        else
+          div(class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6")
+            each product in favorites
+              +productCard(product)

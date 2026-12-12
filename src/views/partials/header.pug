@@ -1,0 +1,100 @@
+//- Quiet Architectural Header — True Black + Brass-Yellow Accent
+header(class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-white/[0.08]")
+  //- Primary bar (64px)
+  div(class="container h-16 flex items-center justify-between gap-6")
+    //- Brand Wordmark
+    a(class="shrink-0 font-serif tracking-[0.24em] text-sm sm:text-base font-medium text-primary-400 hover:text-ink-primary transition-colors whitespace-nowrap" href="/")
+      | MELODY • ATELIER
+
+    //- Search with Live Instant Dropdown
+    div(class="flex-1 max-w-md hidden md:block relative" data-live-search-wrapper)
+      form.relative(action="/products" method="GET")
+        input(class="form-input pl-9 pr-9 py-2 text-sm bg-obsidian-850 border-white/[0.08]"
+          type="search"
+          name="q"
+          autocomplete="off"
+          data-live-search-input
+          value=(query && query.q ? query.q : '')
+          placeholder="Tìm nhạc cụ, mã SKU, thương hiệu..."
+        )
+        button(class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-primary transition-colors" type="submit" aria-label="Tìm kiếm")
+          i.fas.fa-search.text-xs
+        span(class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-primary-400 text-xs" data-live-search-spinner)
+          i.fas.fa-circle-notch.fa-spin
+      div(class="hidden absolute left-0 right-0 top-full mt-2 rounded-xl bg-[#141413] border border-white/[0.12] shadow-elevated overflow-hidden z-50" data-live-search-dropdown)
+
+    //- Quiet Actions
+    div(class="flex items-center gap-2 sm:gap-4")
+      a(class="hidden lg:inline-flex text-sm text-ink-secondary hover:text-ink-primary transition-colors" href="/contact") Showroom
+      a(class="hidden lg:inline-flex text-sm text-ink-secondary hover:text-ink-primary transition-colors" href="/admin") Quản trị
+
+      button#mobile-search-toggle(class="md:hidden btn-ghost px-2.5 h-9" type="button" aria-label="Mở tìm kiếm")
+        i.fas.fa-search.text-sm
+
+      //- Favorites
+      a(class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-white/[0.05] transition-colors" href="/favorites" title="Yêu thích")
+        i.far.fa-heart.text-sm
+        span(data-favorites-badge class="font-mono text-xs text-ink-muted tnum")= favoritesCount || 0
+
+      //- Cart Drawer Trigger
+      a(class="inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-white/[0.1] text-ink-primary text-sm transition-colors" href="/cart" data-open-cart-drawer="true" title="Giỏ hàng")
+        i(class="fas fa-shopping-bag text-xs text-primary-400")
+        span(class="hidden sm:inline") Giỏ hàng
+        span(data-cart-badge class="font-mono text-xs text-primary-400 tnum")= cartCount || 0
+
+      //- User
+      if currentUser
+        .relative.group
+          button(class="h-9 px-2 rounded-lg flex items-center gap-2 text-ink-secondary hover:text-ink-primary hover:bg-white/[0.05] transition-colors" type="button")
+            div(class="w-7 h-7 rounded-md bg-obsidian-800 border border-white/[0.12] text-primary-400 flex items-center justify-center text-xs font-medium")= currentUser.name.charAt(0)
+            span(class="hidden lg:inline text-sm text-ink-primary")= currentUser.name
+            i(class="fas fa-chevron-down text-[10px] text-ink-muted")
+          div(class="absolute right-0 top-full mt-2 w-56 rounded-xl bg-obsidian-850 border border-white/[0.1] py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-[opacity,transform] duration-150 ease-studio z-50 shadow-elevated")
+            div(class="px-4 py-2.5 border-b border-white/[0.08]")
+              p(class="font-medium text-sm text-ink-primary")= currentUser.name
+              p(class="text-xs text-ink-muted truncate mt-0.5")= currentUser.email
+            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/profile")
+              i(class="fas fa-user w-4 text-center text-xs text-ink-muted")
+              | Tài khoản
+            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/orders")
+              i(class="fas fa-box w-4 text-center text-xs text-ink-muted")
+              | Đơn hàng
+            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/addresses")
+              i(class="fas fa-map-marker-alt w-4 text-center text-xs text-ink-muted")
+              | Địa chỉ
+            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/favorites")
+              i(class="fas fa-heart w-4 text-center text-xs text-ink-muted")
+              | Yêu thích
+            if currentUser.role === 'admin' || currentUser.role === 'staff'
+              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-primary-400 hover:bg-white/[0.05] transition-colors" href="/admin")
+                i(class="fas fa-gauge-high w-4 text-center text-xs")
+                | Trang quản trị
+            div(class="border-t border-white/[0.08] mt-1 pt-1")
+              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-[#f28487] hover:bg-[#e5484d]/10 transition-colors" href="/logout")
+                i(class="fas fa-sign-out-alt w-4 text-center text-xs")
+                | Đăng xuất
+      else
+        a(class="h-9 px-4 rounded-lg bg-primary-500 hover:bg-primary-400 text-obsidian-950 font-semibold text-xs inline-flex items-center transition-colors" href="/login") Đăng nhập
+
+  //- Categories navigation strip
+  nav(class="border-t border-white/[0.06] hidden lg:block")
+    .container
+      ul(class="flex items-center gap-1 py-2 overflow-x-auto")
+        li
+          a(class="px-3 py-1.5 rounded-md text-xs transition-colors inline-flex items-center whitespace-nowrap"
+            href="/products"
+            class=(currentPath === '/products' ? 'bg-obsidian-800 text-primary-400 font-medium border border-white/[0.08]' : 'text-ink-secondary hover:text-ink-primary')
+          ) Tất cả nhạc cụ
+        each cat in categories
+          li
+            a(class="px-3 py-1.5 rounded-md text-xs whitespace-nowrap transition-colors inline-flex items-center"
+              href=`/category/${cat.slug}`
+              class=(currentPath === `/category/${cat.slug}` ? 'bg-obsidian-800 text-primary-400 font-medium border border-white/[0.08]' : 'text-ink-secondary hover:text-ink-primary')
+            )= cat.name
+
+  //- Mobile search with Live Instant Dropdown
+  #mobile-search(class="hidden bg-obsidian-950 border-t border-white/[0.08] p-4 md:hidden relative" data-live-search-wrapper)
+    form.relative(action="/products" method="GET")
+      input(class="form-input pl-9" type="search" name="q" autocomplete="off" data-live-search-input value=(query && query.q ? query.q : '') placeholder="Tìm nhạc cụ, thương hiệu...")
+      i(class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs")
+    div(class="hidden mt-2 rounded-xl bg-[#141413] border border-white/[0.12] shadow-elevated overflow-hidden" data-live-search-dropdown)

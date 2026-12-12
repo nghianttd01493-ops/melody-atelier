@@ -1,0 +1,89 @@
+extends ../layouts/admin
+
+block content
+  div(class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 gap-4")
+    div
+      h1(class="text-2xl sm:text-3xl font-heading font-medium text-ink-primary") Tổng quan vận hành
+      p(class="text-ink-muted text-sm mt-1 tnum") #{formatDate(new Date().toISOString())}
+    a.btn-primary(href="/admin/orders?status=pending")
+      | Xem đơn chờ xử lý
+
+  //- Stat Cards — Numbers Only, Equal Height, Tabular Figures, Zero Decorative Icon Boxes
+  div(class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6")
+    div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] p-5")
+      p(class="text-xs text-ink-muted") Doanh thu tháng
+      p(class="text-2xl font-heading font-medium text-primary-400 mt-2 tnum")= formatPrice(stats.revenue)
+      p(class="text-xs text-[#6fd4a3] mt-2 tnum") +#{formatPrice(stats.todayRevenue)} hôm nay
+
+    div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] p-5")
+      p(class="text-xs text-ink-muted") Đơn hàng
+      p(class="text-2xl font-heading font-medium text-ink-primary mt-2 tnum")= stats.totalOrders
+      p(class="text-xs text-ink-secondary mt-2 tnum") +#{stats.todayOrders} đơn hôm nay
+
+    div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] p-5")
+      p(class="text-xs text-ink-muted") Khách hàng
+      p(class="text-2xl font-heading font-medium text-ink-primary mt-2 tnum")= stats.totalCustomers
+      p(class="text-xs text-ink-secondary mt-2 tnum") +#{stats.todayCustomers} mới hôm nay
+
+    div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] p-5")
+      p(class="text-xs text-ink-muted") Sản phẩm đang bán
+      p(class="text-2xl font-heading font-medium text-ink-primary mt-2 tnum")= stats.totalProducts
+      p(class="text-xs text-ink-secondary mt-2 tnum") #{stats.lowStockProducts} mã sắp hết hàng
+
+  //- Quiet Action Strips (Pending + Low Stock)
+  div(class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6")
+    div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] px-5 py-4 flex items-center justify-between gap-4")
+      div(class="flex items-center gap-3")
+        span(class="w-2 h-2 rounded-full bg-primary-400 shrink-0")
+        div
+          p(class="text-sm font-medium text-ink-primary") Đơn hàng chờ xác nhận
+          p(class="text-xs text-ink-muted mt-0.5 tnum") #{stats.pendingOrders} đơn cần xử lý
+      a(class="btn-secondary btn-sm shrink-0" href="/admin/orders?status=pending") Xử lý
+
+    div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] px-5 py-4 flex items-center justify-between gap-4")
+      div(class="flex items-center gap-3")
+        span(class="w-2 h-2 rounded-full bg-[#e5484d] shrink-0")
+        div
+          p(class="text-sm font-medium text-ink-primary") Sản phẩm tồn kho thấp
+          p(class="text-xs text-ink-muted mt-0.5 tnum") #{stats.lowStockProducts} sản phẩm dưới ngưỡng an toàn
+      a(class="btn-secondary btn-sm shrink-0" href="/admin/inventory") Nhập kho
+
+  //- Asymmetric Data Row: 8-col Main Bar Chart + 4-col Ranked Status Breakdown
+  div(class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6")
+    div(class="lg:col-span-8 rounded-xl bg-obsidian-850 border border-white/[0.08] p-6")
+      .flex.items-baseline.justify-between.mb-4
+        h2(class="text-base font-medium font-sans text-ink-primary") Doanh thu 7 ngày gần nhất
+        span(class="text-xs font-mono text-ink-muted") Đơn vị: triệu đồng
+      #revenue-chart(data-revenue=JSON.stringify(stats.revenue7Days || []))
+
+    div(class="lg:col-span-4 rounded-xl bg-obsidian-850 border border-white/[0.08] p-6")
+      .flex.items-baseline.justify-between.mb-4
+        h2(class="text-base font-medium font-sans text-ink-primary") Phân bổ trạng thái
+      #status-chart(data-status=JSON.stringify(stats.statusBreakdown || []))
+
+  //- Recent Orders Table
+  div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] overflow-hidden")
+    div(class="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between")
+      h2(class="text-base font-medium font-sans text-ink-primary") Đơn hàng gần đây
+      a(class="text-xs text-primary-400 hover:text-primary-300 transition-colors" href="/admin/orders") Xem tất cả
+    .table-container.border-0.rounded-none
+      table.data-table
+        thead
+          tr
+            th Mã đơn
+            th Khách hàng
+            th Tổng tiền
+            th Trạng thái
+            th Ngày đặt
+            th.text-right Thao tác
+        tbody
+          each order in recentOrders
+            tr
+              td(class="font-mono text-xs text-primary-400 tnum") ##{order.id}
+              td(class="font-medium text-ink-primary")= order.recipient_name
+              td(class="font-medium text-ink-primary tnum")= formatPrice(order.final_amount)
+              td
+                span(class=`badge-${statusColors[order.status] || 'info'}`)= statusLabels[order.status] || order.status
+              td(class="text-ink-muted tnum")= formatDate(order.created_at)
+              td.text-right
+                a.btn-ghost.btn-sm(href=`/admin/orders/${order.id}`) Chi tiết

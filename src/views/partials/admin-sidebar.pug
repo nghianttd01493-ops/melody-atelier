@@ -1,0 +1,64 @@
+//- Admin Sidebar (256px Deepest Black, 36px Rows, Quiet Hairline)
+aside#admin-sidebar(class="w-64 bg-obsidian-950 border-r border-white/[0.08] text-ink-primary flex-shrink-0 flex flex-col transition-transform duration-200 ease-studio fixed lg:relative inset-y-0 left-0 z-50 -translate-x-full lg:translate-x-0")
+  div(class="h-16 px-5 border-b border-white/[0.08] flex flex-col justify-center")
+    a(class="block" href="/admin")
+      span(class="font-serif tracking-[0.22em] text-sm text-primary-400 font-medium block") MELODY • ATELIER
+      span(class="text-xs text-ink-muted block mt-0.5") Quản trị hệ thống
+
+  nav(class="flex-1 py-4 px-3 overflow-y-auto")
+    p(class="px-3 text-xs text-ink-muted mb-2") Tổng quan
+    .space-y-1
+      a.sidebar-link(href="/admin" class=(currentPath === '/admin' ? 'active' : ''))
+        i.fas.fa-chart-pie.w-4.text-center.text-xs
+        span Bảng điều khiển
+
+    p(class="px-3 text-xs text-ink-muted mt-6 mb-2") Quản lý
+    .space-y-1
+      a.sidebar-link(href="/admin/orders" class=(currentPath.startsWith('/admin/orders') ? 'active' : ''))
+        i.fas.fa-shopping-bag.w-4.text-center.text-xs
+        span Đơn hàng
+        if adminBadges && adminBadges.pendingOrders > 0
+          span(class="ml-auto font-mono text-xs text-primary-400 tnum")= adminBadges.pendingOrders
+
+      a.sidebar-link(href="/admin/products" class=(currentPath.startsWith('/admin/products') ? 'active' : ''))
+        i.fas.fa-box.w-4.text-center.text-xs
+        span Sản phẩm
+
+      a.sidebar-link(href="/admin/categories" class=(currentPath === '/admin/categories' ? 'active' : ''))
+        i.fas.fa-tags.w-4.text-center.text-xs
+        span Danh mục
+
+      a.sidebar-link(href="/admin/brands" class=(currentPath === '/admin/brands' ? 'active' : ''))
+        i.fas.fa-award.w-4.text-center.text-xs
+        span Thương hiệu
+
+      a.sidebar-link(href="/admin/inventory" class=(currentPath === '/admin/inventory' ? 'active' : ''))
+        i.fas.fa-warehouse.w-4.text-center.text-xs
+        span Kho hàng
+        if adminBadges && adminBadges.lowStockProducts > 0
+          span(class="ml-auto font-mono text-xs text-ink-muted tnum")= adminBadges.lowStockProducts
+
+      a.sidebar-link(href="/admin/customers" class=(currentPath === '/admin/customers' ? 'active' : ''))
+        i.fas.fa-users.w-4.text-center.text-xs
+        span Khách hàng
+
+      a.sidebar-link(href="/admin/vouchers" class=(currentPath === '/admin/vouchers' ? 'active' : ''))
+        i.fas.fa-ticket-alt.w-4.text-center.text-xs
+        span Voucher
+
+      a.sidebar-link(href="/admin/inquiries" class=(currentPath === '/admin/inquiries' ? 'active' : ''))
+        i.fas.fa-calendar-check.w-4.text-center.text-xs
+        span Tư vấn &amp; Lịch thử
+        if adminBadges && adminBadges.newInquiries > 0
+          span(class="ml-auto font-mono text-xs text-primary-400 tnum")= adminBadges.newInquiries
+
+      a.sidebar-link(href="/admin/reviews" class=(currentPath === '/admin/reviews' ? 'active' : ''))
+        i.fas.fa-star.w-4.text-center.text-xs
+        span Đánh giá sản phẩm
+
+  div(class="p-3 border-t border-white/[0.08]")
+    a(class="sidebar-link text-ink-secondary hover:text-primary-400" href="/")
+      i.fas.fa-arrow-left.w-4.text-center.text-xs
+      span Về showroom
+
+#sidebar-overlay(class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden")

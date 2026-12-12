@@ -1,0 +1,32 @@
+//- Alert Component (Dark Obsidian Glass)
+mixin alert(type, message)
+  - var icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' }
+  - var colors = { success: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300', error: 'bg-red-500/15 border-red-500/30 text-red-300', warning: 'bg-primary-500/15 border-primary-500/30 text-primary-400', info: 'bg-white/[0.06] border-white/[0.1] text-ink-secondary' }
+  div(class=`flex items-center gap-3 px-4 py-3 rounded-xl border ${colors[type]}`)
+    i.fas(class=icons[type])
+    span.text-sm.font-medium= message
+    button(class="ml-auto opacity-70 hover:opacity-100 transition-opacity" onclick="this.parentElement.remove()")
+      i.fas.fa-times
+
+//- Modal Component
+mixin modal(id, title)
+  div(class="fixed inset-0 z-50 hidden items-center justify-center p-4" id=id)
+    div(class="absolute inset-0 bg-black/75 backdrop-blur-sm modal-backdrop" onclick=`closeModal('${id}')`)
+    div(class="relative glass-panel rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto bg-obsidian-900/95 border border-white/15")
+      div(class="flex items-center justify-between px-6 py-4 border-b border-white/10")
+        h3.text-lg.font-heading.font-bold.text-ink-primary= title
+        button(class="text-ink-secondary hover:text-ink-primary transition-colors" onclick=`closeModal('${id}')`)
+          i.fas.fa-times
+      .p-6
+        block
+
+//- Empty State Component
+mixin emptyState(icon, title, description)
+  .text-center.py-16
+    div(class="w-20 h-20 mx-auto mb-4 bg-white/[0.04] border border-white/10 rounded-full flex items-center justify-center")
+      i.fas.text-3xl.text-primary-400(class=icon)
+    h3.text-lg.font-heading.font-bold.text-ink-primary.mb-2= title
+    p.text-sm.text-ink-secondary.max-w-md.mx-auto= description
+    if block
+      .mt-6
+        block

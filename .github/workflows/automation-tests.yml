@@ -1,0 +1,88 @@
+name: Melody Atelier — Automation Tests (JUnit 5 + TestNG + Selenium)
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      test_profile:
+        description: "Chọn chế độ chạy kiểm thử (smoke | all | junit | selenium)"
+        required: true
+        default: "smoke"
+        type: choice
+        options:
+          - smoke
+          - all
+          - junit
+          - selenium
+
+jobs:
+  automation-test:
+    name: Run JUnit 5 & Selenium WebDriver Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 1. Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js 24 (Melody Atelier Web Server)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: 3. Setup Java JDK 21 & Maven Cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: 4. Setup Google Chrome for Headless Selenium WebDriver
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: 5. Install Web Dependencies, Build Assets & Seed Clean SQLite DB
+        run: |
+          npm ci
+          npm run build
+          npm run db:reset
+
+      - name: 6. Start Melody Atelier Express Server in Background
+        run: |
+          nohup node src/app.js > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sSf http://localhost:3000/login > /dev/null; then
+              echo "Melody Atelier server is up on port 3000!"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: 7. Execute Smoke Group Tests (Always Run on Push / PR)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.test_profile == 'smoke' }}
+        run: mvn test -B -Psmoke -Dheadless=true -DbaseUrl=http://localhost:3000
+
+      - name: 8. Execute Full Regression Suite (JUnit 5 + TestNG Selenium)
+        if: ${{ (github.event_name != 'workflow_dispatch') || inputs.test_profile == 'all' }}
+        run: mvn test -B -Dheadless=true -DbaseUrl=http://localhost:3000
+
+      - name: 9. Execute Custom Selected Profile (workflow_dispatch)
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.test_profile == 'junit' || inputs.test_profile == 'selenium') }}
+        run: mvn test -B -P${{ inputs.test_profile }} -Dheadless=true -DbaseUrl=http://localhost:3000
+
+      - name: 10. Upload Extent Report & TestNG/JUnit Surefire Reports to Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: melody-automation-test-reports-${{ github.run_number }}
+          path: |
+            target/extent-reports/
+            target/surefire-reports/
+            server.log
+          if-no-files-found: warn
+          retention-days: 14

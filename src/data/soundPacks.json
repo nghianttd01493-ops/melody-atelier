@@ -1,0 +1,938 @@
+{
+  "version": "1.0.0",
+  "products": {
+    "yamaha-f310-acoustic-guitar": {
+      "packId": "musyngkite-acoustic-steel",
+      "uiType": "guitar",
+      "instrumentLabel": "Acoustic Dreadnought Steel-String (Yamaha F310)",
+      "sourceName": "MIDI.js Soundfonts — MusyngKite (acoustic_guitar_steel)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/MusyngKite/acoustic_guitar_steel-mp3/",
+      "license": "CC BY-SA 3.0",
+      "notes": {
+        "E2": "/audio/instruments/yamaha-f310-acoustic-guitar/E2.mp3",
+        "F2": "/audio/instruments/yamaha-f310-acoustic-guitar/F2.mp3",
+        "F#2": "/audio/instruments/yamaha-f310-acoustic-guitar/Gb2.mp3",
+        "G2": "/audio/instruments/yamaha-f310-acoustic-guitar/G2.mp3",
+        "G#2": "/audio/instruments/yamaha-f310-acoustic-guitar/Ab2.mp3",
+        "A2": "/audio/instruments/yamaha-f310-acoustic-guitar/A2.mp3",
+        "A#2": "/audio/instruments/yamaha-f310-acoustic-guitar/Bb2.mp3",
+        "B2": "/audio/instruments/yamaha-f310-acoustic-guitar/B2.mp3",
+        "C3": "/audio/instruments/yamaha-f310-acoustic-guitar/C3.mp3",
+        "C#3": "/audio/instruments/yamaha-f310-acoustic-guitar/Db3.mp3",
+        "D3": "/audio/instruments/yamaha-f310-acoustic-guitar/D3.mp3",
+        "D#3": "/audio/instruments/yamaha-f310-acoustic-guitar/Eb3.mp3",
+        "E3": "/audio/instruments/yamaha-f310-acoustic-guitar/E3.mp3",
+        "F3": "/audio/instruments/yamaha-f310-acoustic-guitar/F3.mp3",
+        "F#3": "/audio/instruments/yamaha-f310-acoustic-guitar/Gb3.mp3",
+        "G3": "/audio/instruments/yamaha-f310-acoustic-guitar/G3.mp3",
+        "G#3": "/audio/instruments/yamaha-f310-acoustic-guitar/Ab3.mp3",
+        "A3": "/audio/instruments/yamaha-f310-acoustic-guitar/A3.mp3",
+        "A#3": "/audio/instruments/yamaha-f310-acoustic-guitar/Bb3.mp3",
+        "B3": "/audio/instruments/yamaha-f310-acoustic-guitar/B3.mp3",
+        "C4": "/audio/instruments/yamaha-f310-acoustic-guitar/C4.mp3",
+        "C#4": "/audio/instruments/yamaha-f310-acoustic-guitar/Db4.mp3",
+        "D4": "/audio/instruments/yamaha-f310-acoustic-guitar/D4.mp3",
+        "D#4": "/audio/instruments/yamaha-f310-acoustic-guitar/Eb4.mp3",
+        "E4": "/audio/instruments/yamaha-f310-acoustic-guitar/E4.mp3",
+        "F4": "/audio/instruments/yamaha-f310-acoustic-guitar/F4.mp3",
+        "F#4": "/audio/instruments/yamaha-f310-acoustic-guitar/Gb4.mp3",
+        "G4": "/audio/instruments/yamaha-f310-acoustic-guitar/G4.mp3",
+        "G#4": "/audio/instruments/yamaha-f310-acoustic-guitar/Ab4.mp3",
+        "A4": "/audio/instruments/yamaha-f310-acoustic-guitar/A4.mp3",
+        "A#4": "/audio/instruments/yamaha-f310-acoustic-guitar/Bb4.mp3",
+        "B4": "/audio/instruments/yamaha-f310-acoustic-guitar/B4.mp3",
+        "C5": "/audio/instruments/yamaha-f310-acoustic-guitar/C5.mp3",
+        "C#5": "/audio/instruments/yamaha-f310-acoustic-guitar/Db5.mp3",
+        "D5": "/audio/instruments/yamaha-f310-acoustic-guitar/D5.mp3",
+        "D#5": "/audio/instruments/yamaha-f310-acoustic-guitar/Eb5.mp3",
+        "E5": "/audio/instruments/yamaha-f310-acoustic-guitar/E5.mp3"
+      },
+      "strings": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "chords": [
+        {
+          "id": "Em",
+          "label": "Em",
+          "notes": [
+            "E2",
+            "B2",
+            "E3",
+            "G3",
+            "B3",
+            "E4"
+          ]
+        },
+        {
+          "id": "Am",
+          "label": "Am",
+          "notes": [
+            "A2",
+            "E3",
+            "A3",
+            "C4",
+            "E4"
+          ]
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "notes": [
+            "C3",
+            "E3",
+            "G3",
+            "C4",
+            "E4"
+          ]
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "notes": [
+            "G2",
+            "B2",
+            "D3",
+            "G3",
+            "B3",
+            "G4"
+          ]
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "notes": [
+            "D3",
+            "A3",
+            "D4",
+            "F#4"
+          ]
+        },
+        {
+          "id": "Fmaj7",
+          "label": "Fmaj7",
+          "notes": [
+            "F3",
+            "A3",
+            "C4",
+            "E4"
+          ]
+        }
+      ]
+    },
+    "taylor-214ce": {
+      "packId": "fluidr3-acoustic-steel",
+      "uiType": "guitar",
+      "instrumentLabel": "Grand Auditorium Acoustic-Electric (Taylor 214ce)",
+      "sourceName": "MIDI.js Soundfonts — FluidR3_GM (acoustic_guitar_steel)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/acoustic_guitar_steel-mp3/",
+      "license": "CC BY 3.0",
+      "notes": {
+        "E2": "/audio/instruments/taylor-214ce/E2.mp3",
+        "F2": "/audio/instruments/taylor-214ce/F2.mp3",
+        "F#2": "/audio/instruments/taylor-214ce/Gb2.mp3",
+        "G2": "/audio/instruments/taylor-214ce/G2.mp3",
+        "G#2": "/audio/instruments/taylor-214ce/Ab2.mp3",
+        "A2": "/audio/instruments/taylor-214ce/A2.mp3",
+        "A#2": "/audio/instruments/taylor-214ce/Bb2.mp3",
+        "B2": "/audio/instruments/taylor-214ce/B2.mp3",
+        "C3": "/audio/instruments/taylor-214ce/C3.mp3",
+        "C#3": "/audio/instruments/taylor-214ce/Db3.mp3",
+        "D3": "/audio/instruments/taylor-214ce/D3.mp3",
+        "D#3": "/audio/instruments/taylor-214ce/Eb3.mp3",
+        "E3": "/audio/instruments/taylor-214ce/E3.mp3",
+        "F3": "/audio/instruments/taylor-214ce/F3.mp3",
+        "F#3": "/audio/instruments/taylor-214ce/Gb3.mp3",
+        "G3": "/audio/instruments/taylor-214ce/G3.mp3",
+        "G#3": "/audio/instruments/taylor-214ce/Ab3.mp3",
+        "A3": "/audio/instruments/taylor-214ce/A3.mp3",
+        "A#3": "/audio/instruments/taylor-214ce/Bb3.mp3",
+        "B3": "/audio/instruments/taylor-214ce/B3.mp3",
+        "C4": "/audio/instruments/taylor-214ce/C4.mp3",
+        "C#4": "/audio/instruments/taylor-214ce/Db4.mp3",
+        "D4": "/audio/instruments/taylor-214ce/D4.mp3",
+        "D#4": "/audio/instruments/taylor-214ce/Eb4.mp3",
+        "E4": "/audio/instruments/taylor-214ce/E4.mp3",
+        "F4": "/audio/instruments/taylor-214ce/F4.mp3",
+        "F#4": "/audio/instruments/taylor-214ce/Gb4.mp3",
+        "G4": "/audio/instruments/taylor-214ce/G4.mp3",
+        "G#4": "/audio/instruments/taylor-214ce/Ab4.mp3",
+        "A4": "/audio/instruments/taylor-214ce/A4.mp3",
+        "A#4": "/audio/instruments/taylor-214ce/Bb4.mp3",
+        "B4": "/audio/instruments/taylor-214ce/B4.mp3",
+        "C5": "/audio/instruments/taylor-214ce/C5.mp3",
+        "C#5": "/audio/instruments/taylor-214ce/Db5.mp3",
+        "D5": "/audio/instruments/taylor-214ce/D5.mp3",
+        "D#5": "/audio/instruments/taylor-214ce/Eb5.mp3",
+        "E5": "/audio/instruments/taylor-214ce/E5.mp3"
+      },
+      "strings": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "chords": [
+        {
+          "id": "G",
+          "label": "G",
+          "notes": [
+            "G2",
+            "B2",
+            "D3",
+            "G3",
+            "B3",
+            "G4"
+          ]
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "notes": [
+            "D3",
+            "A3",
+            "D4",
+            "F#4"
+          ]
+        },
+        {
+          "id": "Em7",
+          "label": "Em7",
+          "notes": [
+            "E2",
+            "B2",
+            "D3",
+            "G3",
+            "D4",
+            "E4"
+          ]
+        },
+        {
+          "id": "Cadd9",
+          "label": "Cadd9",
+          "notes": [
+            "C3",
+            "E3",
+            "G3",
+            "D4",
+            "E4"
+          ]
+        },
+        {
+          "id": "A",
+          "label": "A",
+          "notes": [
+            "A2",
+            "E3",
+            "A3",
+            "C#4",
+            "E4"
+          ]
+        },
+        {
+          "id": "Bm7",
+          "label": "Bm7",
+          "notes": [
+            "B2",
+            "F#3",
+            "A3",
+            "D4",
+            "F#4"
+          ]
+        }
+      ]
+    },
+    "fender-player-stratocaster": {
+      "packId": "musyngkite-electric-clean",
+      "uiType": "guitar",
+      "instrumentLabel": "Single-Coil Clean Electric (Fender Stratocaster)",
+      "sourceName": "MIDI.js Soundfonts — MusyngKite (electric_guitar_clean)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_clean-mp3/",
+      "license": "CC BY-SA 3.0",
+      "notes": {
+        "E2": "/audio/instruments/fender-player-stratocaster/E2.mp3",
+        "F2": "/audio/instruments/fender-player-stratocaster/F2.mp3",
+        "F#2": "/audio/instruments/fender-player-stratocaster/Gb2.mp3",
+        "G2": "/audio/instruments/fender-player-stratocaster/G2.mp3",
+        "G#2": "/audio/instruments/fender-player-stratocaster/Ab2.mp3",
+        "A2": "/audio/instruments/fender-player-stratocaster/A2.mp3",
+        "A#2": "/audio/instruments/fender-player-stratocaster/Bb2.mp3",
+        "B2": "/audio/instruments/fender-player-stratocaster/B2.mp3",
+        "C3": "/audio/instruments/fender-player-stratocaster/C3.mp3",
+        "C#3": "/audio/instruments/fender-player-stratocaster/Db3.mp3",
+        "D3": "/audio/instruments/fender-player-stratocaster/D3.mp3",
+        "D#3": "/audio/instruments/fender-player-stratocaster/Eb3.mp3",
+        "E3": "/audio/instruments/fender-player-stratocaster/E3.mp3",
+        "F3": "/audio/instruments/fender-player-stratocaster/F3.mp3",
+        "F#3": "/audio/instruments/fender-player-stratocaster/Gb3.mp3",
+        "G3": "/audio/instruments/fender-player-stratocaster/G3.mp3",
+        "G#3": "/audio/instruments/fender-player-stratocaster/Ab3.mp3",
+        "A3": "/audio/instruments/fender-player-stratocaster/A3.mp3",
+        "A#3": "/audio/instruments/fender-player-stratocaster/Bb3.mp3",
+        "B3": "/audio/instruments/fender-player-stratocaster/B3.mp3",
+        "C4": "/audio/instruments/fender-player-stratocaster/C4.mp3",
+        "C#4": "/audio/instruments/fender-player-stratocaster/Db4.mp3",
+        "D4": "/audio/instruments/fender-player-stratocaster/D4.mp3",
+        "D#4": "/audio/instruments/fender-player-stratocaster/Eb4.mp3",
+        "E4": "/audio/instruments/fender-player-stratocaster/E4.mp3",
+        "F4": "/audio/instruments/fender-player-stratocaster/F4.mp3",
+        "F#4": "/audio/instruments/fender-player-stratocaster/Gb4.mp3",
+        "G4": "/audio/instruments/fender-player-stratocaster/G4.mp3",
+        "G#4": "/audio/instruments/fender-player-stratocaster/Ab4.mp3",
+        "A4": "/audio/instruments/fender-player-stratocaster/A4.mp3",
+        "A#4": "/audio/instruments/fender-player-stratocaster/Bb4.mp3",
+        "B4": "/audio/instruments/fender-player-stratocaster/B4.mp3",
+        "C5": "/audio/instruments/fender-player-stratocaster/C5.mp3",
+        "C#5": "/audio/instruments/fender-player-stratocaster/Db5.mp3",
+        "D5": "/audio/instruments/fender-player-stratocaster/D5.mp3",
+        "D#5": "/audio/instruments/fender-player-stratocaster/Eb5.mp3",
+        "E5": "/audio/instruments/fender-player-stratocaster/E5.mp3"
+      },
+      "strings": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "chords": [
+        {
+          "id": "Em7",
+          "label": "Em7",
+          "notes": [
+            "E2",
+            "B2",
+            "D3",
+            "G3",
+            "B3",
+            "E4"
+          ]
+        },
+        {
+          "id": "Am7",
+          "label": "Am7",
+          "notes": [
+            "A2",
+            "E3",
+            "G3",
+            "C4",
+            "E4"
+          ]
+        },
+        {
+          "id": "Dm7",
+          "label": "Dm7",
+          "notes": [
+            "D3",
+            "A3",
+            "C4",
+            "F4"
+          ]
+        },
+        {
+          "id": "G6",
+          "label": "G6",
+          "notes": [
+            "G2",
+            "B2",
+            "D3",
+            "G3",
+            "B3",
+            "E4"
+          ]
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "notes": [
+            "C3",
+            "E3",
+            "G3",
+            "C4",
+            "E4"
+          ]
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "notes": [
+            "E2",
+            "B2",
+            "E3",
+            "G#3",
+            "B3",
+            "E4"
+          ]
+        }
+      ]
+    },
+    "gibson-les-paul-standard-50s": {
+      "packId": "fluidr3-overdriven-guitar",
+      "uiType": "guitar",
+      "instrumentLabel": "Dual-Humbucker Warm Overdrive (Gibson Les Paul)",
+      "sourceName": "MIDI.js Soundfonts — FluidR3_GM (overdriven_guitar)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/overdriven_guitar-mp3/",
+      "license": "CC BY 3.0",
+      "notes": {
+        "E2": "/audio/instruments/gibson-les-paul-standard-50s/E2.mp3",
+        "F2": "/audio/instruments/gibson-les-paul-standard-50s/F2.mp3",
+        "F#2": "/audio/instruments/gibson-les-paul-standard-50s/Gb2.mp3",
+        "G2": "/audio/instruments/gibson-les-paul-standard-50s/G2.mp3",
+        "G#2": "/audio/instruments/gibson-les-paul-standard-50s/Ab2.mp3",
+        "A2": "/audio/instruments/gibson-les-paul-standard-50s/A2.mp3",
+        "A#2": "/audio/instruments/gibson-les-paul-standard-50s/Bb2.mp3",
+        "B2": "/audio/instruments/gibson-les-paul-standard-50s/B2.mp3",
+        "C3": "/audio/instruments/gibson-les-paul-standard-50s/C3.mp3",
+        "C#3": "/audio/instruments/gibson-les-paul-standard-50s/Db3.mp3",
+        "D3": "/audio/instruments/gibson-les-paul-standard-50s/D3.mp3",
+        "D#3": "/audio/instruments/gibson-les-paul-standard-50s/Eb3.mp3",
+        "E3": "/audio/instruments/gibson-les-paul-standard-50s/E3.mp3",
+        "F3": "/audio/instruments/gibson-les-paul-standard-50s/F3.mp3",
+        "F#3": "/audio/instruments/gibson-les-paul-standard-50s/Gb3.mp3",
+        "G3": "/audio/instruments/gibson-les-paul-standard-50s/G3.mp3",
+        "G#3": "/audio/instruments/gibson-les-paul-standard-50s/Ab3.mp3",
+        "A3": "/audio/instruments/gibson-les-paul-standard-50s/A3.mp3",
+        "A#3": "/audio/instruments/gibson-les-paul-standard-50s/Bb3.mp3",
+        "B3": "/audio/instruments/gibson-les-paul-standard-50s/B3.mp3",
+        "C4": "/audio/instruments/gibson-les-paul-standard-50s/C4.mp3",
+        "C#4": "/audio/instruments/gibson-les-paul-standard-50s/Db4.mp3",
+        "D4": "/audio/instruments/gibson-les-paul-standard-50s/D4.mp3",
+        "D#4": "/audio/instruments/gibson-les-paul-standard-50s/Eb4.mp3",
+        "E4": "/audio/instruments/gibson-les-paul-standard-50s/E4.mp3",
+        "F4": "/audio/instruments/gibson-les-paul-standard-50s/F4.mp3",
+        "F#4": "/audio/instruments/gibson-les-paul-standard-50s/Gb4.mp3",
+        "G4": "/audio/instruments/gibson-les-paul-standard-50s/G4.mp3",
+        "G#4": "/audio/instruments/gibson-les-paul-standard-50s/Ab4.mp3",
+        "A4": "/audio/instruments/gibson-les-paul-standard-50s/A4.mp3",
+        "A#4": "/audio/instruments/gibson-les-paul-standard-50s/Bb4.mp3",
+        "B4": "/audio/instruments/gibson-les-paul-standard-50s/B4.mp3",
+        "C5": "/audio/instruments/gibson-les-paul-standard-50s/C5.mp3",
+        "C#5": "/audio/instruments/gibson-les-paul-standard-50s/Db5.mp3",
+        "D5": "/audio/instruments/gibson-les-paul-standard-50s/D5.mp3",
+        "D#5": "/audio/instruments/gibson-les-paul-standard-50s/Eb5.mp3",
+        "E5": "/audio/instruments/gibson-les-paul-standard-50s/E5.mp3"
+      },
+      "strings": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "chords": [
+        {
+          "id": "E5",
+          "label": "E5 (Power)",
+          "notes": [
+            "E2",
+            "B2",
+            "E3"
+          ]
+        },
+        {
+          "id": "A5",
+          "label": "A5 (Power)",
+          "notes": [
+            "A2",
+            "E3",
+            "A3"
+          ]
+        },
+        {
+          "id": "G5",
+          "label": "G5 (Power)",
+          "notes": [
+            "G2",
+            "D3",
+            "G3"
+          ]
+        },
+        {
+          "id": "D5",
+          "label": "D5 (Power)",
+          "notes": [
+            "D3",
+            "A3",
+            "D4"
+          ]
+        },
+        {
+          "id": "C5",
+          "label": "C5 (Power)",
+          "notes": [
+            "C3",
+            "G3",
+            "C4"
+          ]
+        },
+        {
+          "id": "Am",
+          "label": "Am",
+          "notes": [
+            "A2",
+            "E3",
+            "A3",
+            "C4",
+            "E4"
+          ]
+        }
+      ]
+    },
+    "concert-grand-piano": {
+      "packId": "musyngkite-concert-grand",
+      "uiType": "piano",
+      "instrumentLabel": "Acoustic Concert Grand Piano",
+      "sourceName": "MIDI.js Soundfonts — MusyngKite (acoustic_grand_piano)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/MusyngKite/acoustic_grand_piano-mp3/",
+      "license": "CC BY-SA 3.0",
+      "notes": {
+        "C3": "/audio/instruments/concert-grand-piano/C3.mp3",
+        "C#3": "/audio/instruments/concert-grand-piano/Db3.mp3",
+        "D3": "/audio/instruments/concert-grand-piano/D3.mp3",
+        "D#3": "/audio/instruments/concert-grand-piano/Eb3.mp3",
+        "E3": "/audio/instruments/concert-grand-piano/E3.mp3",
+        "F3": "/audio/instruments/concert-grand-piano/F3.mp3",
+        "F#3": "/audio/instruments/concert-grand-piano/Gb3.mp3",
+        "G3": "/audio/instruments/concert-grand-piano/G3.mp3",
+        "G#3": "/audio/instruments/concert-grand-piano/Ab3.mp3",
+        "A3": "/audio/instruments/concert-grand-piano/A3.mp3",
+        "A#3": "/audio/instruments/concert-grand-piano/Bb3.mp3",
+        "B3": "/audio/instruments/concert-grand-piano/B3.mp3",
+        "C4": "/audio/instruments/concert-grand-piano/C4.mp3",
+        "C#4": "/audio/instruments/concert-grand-piano/Db4.mp3",
+        "D4": "/audio/instruments/concert-grand-piano/D4.mp3",
+        "D#4": "/audio/instruments/concert-grand-piano/Eb4.mp3",
+        "E4": "/audio/instruments/concert-grand-piano/E4.mp3",
+        "F4": "/audio/instruments/concert-grand-piano/F4.mp3",
+        "F#4": "/audio/instruments/concert-grand-piano/Gb4.mp3",
+        "G4": "/audio/instruments/concert-grand-piano/G4.mp3",
+        "G#4": "/audio/instruments/concert-grand-piano/Ab4.mp3",
+        "A4": "/audio/instruments/concert-grand-piano/A4.mp3",
+        "A#4": "/audio/instruments/concert-grand-piano/Bb4.mp3",
+        "B4": "/audio/instruments/concert-grand-piano/B4.mp3",
+        "C5": "/audio/instruments/concert-grand-piano/C5.mp3"
+      },
+      "demoPhrase": [
+        "C4",
+        "E4",
+        "G4",
+        "B4",
+        "C5",
+        "G4",
+        "E4",
+        "C4"
+      ]
+    },
+    "roland-fp-30x-digital-piano": {
+      "packId": "fluidr3-bright-stage-piano",
+      "uiType": "piano",
+      "instrumentLabel": "Stage Digital Piano (Roland FP-30X)",
+      "sourceName": "MIDI.js Soundfonts — FluidR3_GM (bright_acoustic_piano)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/bright_acoustic_piano-mp3/",
+      "license": "CC BY 3.0",
+      "notes": {
+        "C3": "/audio/instruments/roland-fp-30x-digital-piano/C3.mp3",
+        "C#3": "/audio/instruments/roland-fp-30x-digital-piano/Db3.mp3",
+        "D3": "/audio/instruments/roland-fp-30x-digital-piano/D3.mp3",
+        "D#3": "/audio/instruments/roland-fp-30x-digital-piano/Eb3.mp3",
+        "E3": "/audio/instruments/roland-fp-30x-digital-piano/E3.mp3",
+        "F3": "/audio/instruments/roland-fp-30x-digital-piano/F3.mp3",
+        "F#3": "/audio/instruments/roland-fp-30x-digital-piano/Gb3.mp3",
+        "G3": "/audio/instruments/roland-fp-30x-digital-piano/G3.mp3",
+        "G#3": "/audio/instruments/roland-fp-30x-digital-piano/Ab3.mp3",
+        "A3": "/audio/instruments/roland-fp-30x-digital-piano/A3.mp3",
+        "A#3": "/audio/instruments/roland-fp-30x-digital-piano/Bb3.mp3",
+        "B3": "/audio/instruments/roland-fp-30x-digital-piano/B3.mp3",
+        "C4": "/audio/instruments/roland-fp-30x-digital-piano/C4.mp3",
+        "C#4": "/audio/instruments/roland-fp-30x-digital-piano/Db4.mp3",
+        "D4": "/audio/instruments/roland-fp-30x-digital-piano/D4.mp3",
+        "D#4": "/audio/instruments/roland-fp-30x-digital-piano/Eb4.mp3",
+        "E4": "/audio/instruments/roland-fp-30x-digital-piano/E4.mp3",
+        "F4": "/audio/instruments/roland-fp-30x-digital-piano/F4.mp3",
+        "F#4": "/audio/instruments/roland-fp-30x-digital-piano/Gb4.mp3",
+        "G4": "/audio/instruments/roland-fp-30x-digital-piano/G4.mp3",
+        "G#4": "/audio/instruments/roland-fp-30x-digital-piano/Ab4.mp3",
+        "A4": "/audio/instruments/roland-fp-30x-digital-piano/A4.mp3",
+        "A#4": "/audio/instruments/roland-fp-30x-digital-piano/Bb4.mp3",
+        "B4": "/audio/instruments/roland-fp-30x-digital-piano/B4.mp3",
+        "C5": "/audio/instruments/roland-fp-30x-digital-piano/C5.mp3"
+      },
+      "demoPhrase": [
+        "D3",
+        "F#3",
+        "A3",
+        "C#4",
+        "D4",
+        "A3",
+        "F#3",
+        "D3"
+      ]
+    },
+    "yamaha-psr-e373-keyboard": {
+      "packId": "musyngkite-electric-grand",
+      "uiType": "piano",
+      "instrumentLabel": "Portable Arranger Keyboard (Yamaha PSR-E373)",
+      "sourceName": "MIDI.js Soundfonts — MusyngKite (electric_grand_piano)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_grand_piano-mp3/",
+      "license": "CC BY-SA 3.0",
+      "notes": {
+        "C3": "/audio/instruments/yamaha-psr-e373-keyboard/C3.mp3",
+        "C#3": "/audio/instruments/yamaha-psr-e373-keyboard/Db3.mp3",
+        "D3": "/audio/instruments/yamaha-psr-e373-keyboard/D3.mp3",
+        "D#3": "/audio/instruments/yamaha-psr-e373-keyboard/Eb3.mp3",
+        "E3": "/audio/instruments/yamaha-psr-e373-keyboard/E3.mp3",
+        "F3": "/audio/instruments/yamaha-psr-e373-keyboard/F3.mp3",
+        "F#3": "/audio/instruments/yamaha-psr-e373-keyboard/Gb3.mp3",
+        "G3": "/audio/instruments/yamaha-psr-e373-keyboard/G3.mp3",
+        "G#3": "/audio/instruments/yamaha-psr-e373-keyboard/Ab3.mp3",
+        "A3": "/audio/instruments/yamaha-psr-e373-keyboard/A3.mp3",
+        "A#3": "/audio/instruments/yamaha-psr-e373-keyboard/Bb3.mp3",
+        "B3": "/audio/instruments/yamaha-psr-e373-keyboard/B3.mp3",
+        "C4": "/audio/instruments/yamaha-psr-e373-keyboard/C4.mp3",
+        "C#4": "/audio/instruments/yamaha-psr-e373-keyboard/Db4.mp3",
+        "D4": "/audio/instruments/yamaha-psr-e373-keyboard/D4.mp3",
+        "D#4": "/audio/instruments/yamaha-psr-e373-keyboard/Eb4.mp3",
+        "E4": "/audio/instruments/yamaha-psr-e373-keyboard/E4.mp3",
+        "F4": "/audio/instruments/yamaha-psr-e373-keyboard/F4.mp3",
+        "F#4": "/audio/instruments/yamaha-psr-e373-keyboard/Gb4.mp3",
+        "G4": "/audio/instruments/yamaha-psr-e373-keyboard/G4.mp3",
+        "G#4": "/audio/instruments/yamaha-psr-e373-keyboard/Ab4.mp3",
+        "A4": "/audio/instruments/yamaha-psr-e373-keyboard/A4.mp3",
+        "A#4": "/audio/instruments/yamaha-psr-e373-keyboard/Bb4.mp3",
+        "B4": "/audio/instruments/yamaha-psr-e373-keyboard/B4.mp3",
+        "C5": "/audio/instruments/yamaha-psr-e373-keyboard/C5.mp3"
+      },
+      "demoPhrase": [
+        "C4",
+        "D4",
+        "E4",
+        "G4",
+        "A4",
+        "C5",
+        "G4",
+        "E4"
+      ]
+    },
+    "casio-ct-s300": {
+      "packId": "fatboy-electric-piano-2",
+      "uiType": "piano",
+      "instrumentLabel": "Compact Studio Keyboard (Casio CT-S300)",
+      "sourceName": "MIDI.js Soundfonts — FatBoy (electric_piano_2)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/FatBoy/electric_piano_2-mp3/",
+      "license": "CC BY-SA 3.0",
+      "notes": {
+        "C3": "/audio/instruments/casio-ct-s300/C3.mp3",
+        "C#3": "/audio/instruments/casio-ct-s300/Db3.mp3",
+        "D3": "/audio/instruments/casio-ct-s300/D3.mp3",
+        "D#3": "/audio/instruments/casio-ct-s300/Eb3.mp3",
+        "E3": "/audio/instruments/casio-ct-s300/E3.mp3",
+        "F3": "/audio/instruments/casio-ct-s300/F3.mp3",
+        "F#3": "/audio/instruments/casio-ct-s300/Gb3.mp3",
+        "G3": "/audio/instruments/casio-ct-s300/G3.mp3",
+        "G#3": "/audio/instruments/casio-ct-s300/Ab3.mp3",
+        "A3": "/audio/instruments/casio-ct-s300/A3.mp3",
+        "A#3": "/audio/instruments/casio-ct-s300/Bb3.mp3",
+        "B3": "/audio/instruments/casio-ct-s300/B3.mp3",
+        "C4": "/audio/instruments/casio-ct-s300/C4.mp3",
+        "C#4": "/audio/instruments/casio-ct-s300/Db4.mp3",
+        "D4": "/audio/instruments/casio-ct-s300/D4.mp3",
+        "D#4": "/audio/instruments/casio-ct-s300/Eb4.mp3",
+        "E4": "/audio/instruments/casio-ct-s300/E4.mp3",
+        "F4": "/audio/instruments/casio-ct-s300/F4.mp3",
+        "F#4": "/audio/instruments/casio-ct-s300/Gb4.mp3",
+        "G4": "/audio/instruments/casio-ct-s300/G4.mp3",
+        "G#4": "/audio/instruments/casio-ct-s300/Ab4.mp3",
+        "A4": "/audio/instruments/casio-ct-s300/A4.mp3",
+        "A#4": "/audio/instruments/casio-ct-s300/Bb4.mp3",
+        "B4": "/audio/instruments/casio-ct-s300/B4.mp3",
+        "C5": "/audio/instruments/casio-ct-s300/C5.mp3"
+      },
+      "demoPhrase": [
+        "E4",
+        "G4",
+        "B4",
+        "D4",
+        "E4",
+        "G4",
+        "C5"
+      ]
+    },
+    "pearl-export-exx725s": {
+      "packId": "oramics-pearl-master-studio",
+      "uiType": "drums",
+      "instrumentLabel": "Pearl Export EXX725S 5-Piece Acoustic Drum Kit",
+      "sourceName": "Oramics Sampled — Pearl Master Studio Acoustic Kit",
+      "sourceUrl": "https://oramics.github.io/sampled/DRUMS/pearl-master-studio/",
+      "license": "CC BY 3.0",
+      "pads": [
+        {
+          "id": "kick",
+          "label": "Kick 22\"",
+          "keyHint": "Q",
+          "file": "/audio/instruments/pearl-export-exx725s/kick.wav"
+        },
+        {
+          "id": "snare",
+          "label": "Snare 14\"",
+          "keyHint": "W",
+          "file": "/audio/instruments/pearl-export-exx725s/snare.wav"
+        },
+        {
+          "id": "hihat-closed",
+          "label": "Hi-Hat Closed",
+          "keyHint": "E",
+          "file": "/audio/instruments/pearl-export-exx725s/hihat-closed.wav"
+        },
+        {
+          "id": "hihat-open",
+          "label": "Hi-Hat Open",
+          "keyHint": "A",
+          "file": "/audio/instruments/pearl-export-exx725s/hihat-open.wav"
+        },
+        {
+          "id": "tom-high",
+          "label": "High Tom 10\"",
+          "keyHint": "S",
+          "file": "/audio/instruments/pearl-export-exx725s/tom-high.wav"
+        },
+        {
+          "id": "tom-mid",
+          "label": "Mid Tom 12\"",
+          "keyHint": "D",
+          "file": "/audio/instruments/pearl-export-exx725s/tom-mid.wav"
+        },
+        {
+          "id": "tom-floor",
+          "label": "Floor Tom 16\"",
+          "keyHint": "Z",
+          "file": "/audio/instruments/pearl-export-exx725s/tom-floor.wav"
+        },
+        {
+          "id": "crash",
+          "label": "Crash 16\"",
+          "keyHint": "X",
+          "file": "/audio/instruments/pearl-export-exx725s/crash.wav"
+        },
+        {
+          "id": "ride",
+          "label": "Ride 20\"",
+          "keyHint": "C",
+          "file": "/audio/instruments/pearl-export-exx725s/ride.wav"
+        }
+      ]
+    },
+    "roland-td-02kv-v-drums": {
+      "packId": "oramics-roland-tr505-electronic",
+      "uiType": "drums",
+      "instrumentLabel": "Roland TD-02KV Electronic V-Drums Kit",
+      "sourceName": "Oramics Sampled — Roland TR-505 Electronic Kit",
+      "sourceUrl": "https://oramics.github.io/sampled/DM/TR-505/",
+      "license": "Public Domain (CC0)",
+      "pads": [
+        {
+          "id": "kick",
+          "label": "KD-2 Kick Pad",
+          "keyHint": "Q",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/kick.wav"
+        },
+        {
+          "id": "snare",
+          "label": "PDX-8 Mesh Snare",
+          "keyHint": "W",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/snare.wav"
+        },
+        {
+          "id": "hihat-closed",
+          "label": "CY-5 Hi-Hat Closed",
+          "keyHint": "E",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/hihat-closed.wav"
+        },
+        {
+          "id": "hihat-open",
+          "label": "CY-5 Hi-Hat Open",
+          "keyHint": "A",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/hihat-open.wav"
+        },
+        {
+          "id": "tom-high",
+          "label": "Tom 1 Pad",
+          "keyHint": "S",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/tom-high.wav"
+        },
+        {
+          "id": "tom-mid",
+          "label": "Tom 2 Pad",
+          "keyHint": "D",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/tom-mid.wav"
+        },
+        {
+          "id": "tom-floor",
+          "label": "Tom 3 Pad",
+          "keyHint": "Z",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/tom-floor.wav"
+        },
+        {
+          "id": "crash",
+          "label": "CY-5 Crash",
+          "keyHint": "X",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/crash.wav"
+        },
+        {
+          "id": "ride",
+          "label": "CY-5 Ride",
+          "keyHint": "C",
+          "file": "/audio/instruments/roland-td-02kv-v-drums/ride.wav"
+        }
+      ]
+    },
+    "acoustic-violin-4-4": {
+      "packId": "musyngkite-acoustic-violin",
+      "uiType": "violin",
+      "instrumentLabel": "Acoustic Violin 4/4 (Concert Strings)",
+      "sourceName": "MIDI.js Soundfonts — MusyngKite (violin)",
+      "sourceUrl": "https://gleitz.github.io/midi-js-soundfonts/MusyngKite/violin-mp3/",
+      "license": "CC BY-SA 3.0",
+      "notes": {
+        "G3": "/audio/instruments/acoustic-violin-4-4/G3.mp3",
+        "G#3": "/audio/instruments/acoustic-violin-4-4/Ab3.mp3",
+        "A3": "/audio/instruments/acoustic-violin-4-4/A3.mp3",
+        "A#3": "/audio/instruments/acoustic-violin-4-4/Bb3.mp3",
+        "B3": "/audio/instruments/acoustic-violin-4-4/B3.mp3",
+        "C4": "/audio/instruments/acoustic-violin-4-4/C4.mp3",
+        "C#4": "/audio/instruments/acoustic-violin-4-4/Db4.mp3",
+        "D4": "/audio/instruments/acoustic-violin-4-4/D4.mp3",
+        "D#4": "/audio/instruments/acoustic-violin-4-4/Eb4.mp3",
+        "E4": "/audio/instruments/acoustic-violin-4-4/E4.mp3",
+        "F4": "/audio/instruments/acoustic-violin-4-4/F4.mp3",
+        "F#4": "/audio/instruments/acoustic-violin-4-4/Gb4.mp3",
+        "G4": "/audio/instruments/acoustic-violin-4-4/G4.mp3",
+        "G#4": "/audio/instruments/acoustic-violin-4-4/Ab4.mp3",
+        "A4": "/audio/instruments/acoustic-violin-4-4/A4.mp3",
+        "A#4": "/audio/instruments/acoustic-violin-4-4/Bb4.mp3",
+        "B4": "/audio/instruments/acoustic-violin-4-4/B4.mp3",
+        "C5": "/audio/instruments/acoustic-violin-4-4/C5.mp3",
+        "C#5": "/audio/instruments/acoustic-violin-4-4/Db5.mp3",
+        "D5": "/audio/instruments/acoustic-violin-4-4/D5.mp3",
+        "D#5": "/audio/instruments/acoustic-violin-4-4/Eb5.mp3",
+        "E5": "/audio/instruments/acoustic-violin-4-4/E5.mp3",
+        "F5": "/audio/instruments/acoustic-violin-4-4/F5.mp3",
+        "F#5": "/audio/instruments/acoustic-violin-4-4/Gb5.mp3",
+        "G5": "/audio/instruments/acoustic-violin-4-4/G5.mp3",
+        "G#5": "/audio/instruments/acoustic-violin-4-4/Ab5.mp3",
+        "A5": "/audio/instruments/acoustic-violin-4-4/A5.mp3",
+        "A#5": "/audio/instruments/acoustic-violin-4-4/Bb5.mp3",
+        "B5": "/audio/instruments/acoustic-violin-4-4/B5.mp3"
+      },
+      "strings": [
+        "G3",
+        "D4",
+        "A4",
+        "E5"
+      ],
+      "demoPhrase": [
+        "G3",
+        "A3",
+        "B3",
+        "D4",
+        "E4",
+        "F#4",
+        "G4",
+        "A4",
+        "D5",
+        "E5"
+      ]
+    },
+    "studio-monitor-pair": {
+      "packId": "berklee-studio-monitor-ref",
+      "uiType": "monitor",
+      "instrumentLabel": "Studio Monitor 2-Way Reference Checks",
+      "sourceName": "Tone.js / OLPC Berklee Sound Library",
+      "sourceUrl": "https://github.com/Tonejs/audio/tree/master/berklee",
+      "license": "CC BY 3.0",
+      "tests": [
+        {
+          "id": "acoustic",
+          "label": "Crisp Acoustic Check",
+          "description": "Kiểm tra dải cao & độ chi tiết dây thép",
+          "file": "/audio/instruments/studio-monitor-pair/acoustic.mp3"
+        },
+        {
+          "id": "vocal_mid",
+          "label": "Warm Vocal / Mid Check",
+          "description": "Kiểm tra dải trung ấm & giọng hát",
+          "file": "/audio/instruments/studio-monitor-pair/vocal_mid.mp3"
+        },
+        {
+          "id": "bass",
+          "label": "Deep Sub & Bass Check",
+          "description": "Kiểm tra dải trầm Woofer & độ chắc bass",
+          "file": "/audio/instruments/studio-monitor-pair/bass.mp3"
+        },
+        {
+          "id": "stereo_full",
+          "label": "Full Stereo Reference",
+          "description": "Kiểm tra không gian stereo & độ tách lớp",
+          "file": "/audio/instruments/studio-monitor-pair/stereo_full.mp3"
+        }
+      ]
+    },
+    "pro-mixing-console-8ch": {
+      "packId": "melody-8ch-mixer-stems",
+      "uiType": "mixer",
+      "instrumentLabel": "Pro Mixing Console 8-Channel Audio Stems",
+      "sourceName": "OLPC Berklee Sound Library & MIDI.js Soundfonts (FatBoy / FluidR3_GM)",
+      "sourceUrl": "https://github.com/Tonejs/audio/tree/master/berklee",
+      "license": "CC BY 3.0 / CC BY-SA 3.0",
+      "channels": [
+        {
+          "id": "ch1",
+          "label": "Ch 1 • Guitar",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch1.mp3"
+        },
+        {
+          "id": "ch2",
+          "label": "Ch 2 • Electric",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch2.mp3"
+        },
+        {
+          "id": "ch3",
+          "label": "Ch 3 • Keys",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch3.mp3"
+        },
+        {
+          "id": "ch4",
+          "label": "Ch 4 • Drums",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch4.mp3"
+        },
+        {
+          "id": "ch5",
+          "label": "Ch 5 • Strings",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch5.mp3"
+        },
+        {
+          "id": "ch6",
+          "label": "Ch 6 • Bass",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch6.mp3"
+        },
+        {
+          "id": "ch7",
+          "label": "Ch 7 • Percussion",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch7.mp3"
+        },
+        {
+          "id": "ch8",
+          "label": "Ch 8 • Synth Pad",
+          "file": "/audio/instruments/pro-mixing-console-8ch/ch8.mp3"
+        }
+      ]
+    }
+  }
+}

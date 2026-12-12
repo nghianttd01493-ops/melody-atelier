@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Melody Atelier — Smoke Test Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.melody.config.ExtentTestNGListener"/>
+    </listeners>
+
+    <test name="Smoke Critical Path UI Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.melody.selenium.AuthSeleniumTest"/>
+            <class name="com.melody.selenium.AdminCategoryCrudSeleniumTest"/>
+            <class name="com.melody.selenium.AdminProductCrudSeleniumTest"/>
+        </classes>
+    </test>
+</suite>

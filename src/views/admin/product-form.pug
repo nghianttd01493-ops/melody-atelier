@@ -1,0 +1,104 @@
+extends ../layouts/admin
+
+block content
+  div(class="flex items-center gap-3 mb-6")
+    a.btn-ghost.btn-sm(href="/admin/products")
+      i.fas.fa-arrow-left
+    h1.text-2xl.font-heading.font-medium.text-ink-primary= product ? `Sửa: ${product.name}` : 'Thêm sản phẩm mới'
+
+  form(action=(product ? `/admin/products/edit/${product.id}` : '/admin/products/add') method="POST" class="grid grid-cols-1 lg:grid-cols-12 gap-6")
+    div(class="lg:col-span-8 space-y-6")
+      .glass-card.p-6
+        h2.font-heading.font-bold.text-ink-primary.text-lg.mb-4 Thông tin cơ bản
+        div(class="grid grid-cols-1 sm:grid-cols-2 gap-4")
+          .form-group
+            label.form-label Tên sản phẩm *
+            input.form-input(type="text" name="name" value=(product ? product.name : '') required)
+          .form-group
+            label.form-label Mã SKU *
+            input.form-input.font-mono(type="text" name="sku" value=(product ? product.sku : '') required)
+        .form-group
+          label.form-label Giá bán (VNĐ) *
+          input.form-input(type="number" name="price" value=(product ? product.price : '') min="0" required)
+        .form-group
+          label.form-label Mô tả chi tiết
+          textarea.form-textarea(name="description" rows="4")= product ? product.description : ''
+
+      .glass-card.p-6
+        .flex.items-center.justify-between.mb-4
+          h2.font-heading.font-bold.text-ink-primary.text-lg Thông số kỹ thuật
+          button.btn-ghost.btn-sm(type="button" onclick="addSpecRow()")
+            i.fas.fa-plus
+            | Thêm dòng
+        #spec-rows.space-y-3
+          if product && product.specifications && Object.keys(product.specifications).length > 0
+            each val, key in product.specifications
+              .grid.grid-cols-2.gap-3
+                input.form-input(type="text" name="spec_key" value=key placeholder="Tên thông số")
+                input.form-input(type="text" name="spec_val" value=val placeholder="Giá trị")
+          else
+            .grid.grid-cols-2.gap-3
+              input.form-input(type="text" name="spec_key" placeholder="VD: Chất liệu mặt")
+              input.form-input(type="text" name="spec_val" placeholder="VD: Solid Sitka Spruce")
+
+    div(class="lg:col-span-4 space-y-6")
+      .glass-card.p-6.space-y-4
+        h2.font-heading.font-bold.text-ink-primary.text-lg Phân loại &amp; Mô hình 3D
+        .form-group
+          label.form-label Danh mục
+          select.form-select(name="category_id")
+            each cat in categories
+              option(value=cat.id selected=(product && product.category && product.category.id === cat.id))= cat.name
+        .form-group
+          label.form-label Thương hiệu
+          select.form-select(name="brand_id")
+            each b in brands
+              option(value=b.id selected=(product && product.brand && product.brand.id === b.id))= b.name
+        .form-group
+          label.form-label Mô hình 3D Three.js
+          select.form-select(name="model_type")
+            option(value="acoustic" selected=(product && product.modelType === 'acoustic')) Acoustic Guitar
+            option(value="electric" selected=(product && product.modelType === 'electric')) Electric Guitar
+            option(value="piano" selected=(product && product.modelType === 'piano')) Concert Piano
+            option(value="digital_piano" selected=(product && product.modelType === 'digital_piano')) Digital Piano
+            option(value="keyboard" selected=(product && product.modelType === 'keyboard')) Digital Keyboard
+            option(value="drums" selected=(product && product.modelType === 'drums')) Stage Drum Kit
+            option(value="violin" selected=(product && product.modelType === 'violin')) Concert Violin
+            option(value="studio_monitor" selected=(product && product.modelType === 'studio_monitor')) Studio Monitor
+            option(value="mixer" selected=(product && product.modelType === 'mixer')) Mixing Console
+        .form-group
+          label.form-label Số lượng tồn kho
+          input.form-input(type="number" name="stock" value=(product ? product.stock : 10) min="0")
+        .form-group
+          label.form-label Trạng thái kinh doanh
+          select.form-select(name="status")
+            option(value="active" selected=(!product || product.status === 'active')) Đang bán
+            option(value="out_of_stock" selected=(product && product.status === 'out_of_stock')) Hết hàng
+            option(value="inactive" selected=(product && product.status === 'inactive')) Tạm ngừng
+
+      .glass-card.p-6
+        h2.font-heading.font-bold.text-ink-primary.text-lg.mb-4 Hình ảnh Studio
+        .form-group
+          label.form-label Đường dẫn ảnh sản phẩm
+          input.form-input.font-mono.text-xs(type="text" name="image_url" value=(product ? product.image_url : '/images/instruments/yamaha-f310.jpg') placeholder="/images/instruments/...")
+        #image-preview.mt-4
+          if product && product.image_url
+            div(class="w-32 h-32 rounded-xl gallery-pedestal p-2 border border-white/[0.08] flex items-center justify-center overflow-hidden")
+              img(class="gallery-pedestal-img w-full h-full object-contain" src=product.image_url alt=product.name)
+
+      .flex.gap-3
+        button.btn-primary.flex-1(type="submit")
+          i.fas.fa-save
+          | Lưu sản phẩm
+        a.btn-glass(href="/admin/products") Hủy
+
+block scripts
+  script.
+    function addSpecRow() {
+      const container = document.getElementById('spec-rows');
+      if (!container) return;
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-2 gap-3';
+      row.innerHTML = '<input class="form-input" type="text" name="spec_key" placeholder="Tên thông số"><input class="form-input" type="text" name="spec_val" placeholder="Giá trị">';
+      container.appendChild(row);
+    }

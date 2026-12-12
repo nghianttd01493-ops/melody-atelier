@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.melody</groupId>
+    <artifactId>melody-atelier-automation-tests</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>MELODY ATELIER — Advanced Automation Testing (JUnit 5 + TestNG + Selenium + AI)</name>
+    <description>
+        FPT Polytechnic Assignment — Kiểm thử nâng cao cùng AI (JAVA).
+        Covers Y1-Y6: JUnit 5 Controller/API integration tests, TestNG + Selenium WebDriver Page Object UI CRUD tests,
+        Smoke group filtering, ExtentReports HTML reporting, and GitHub Actions CI/CD.
+    </description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
+
+        <!-- Versions -->
+        <junit.version>5.11.3</junit.version>
+        <testng.version>7.10.2</testng.version>
+        <selenium.version>4.26.0</selenium.version>
+        <extentreports.version>5.1.2</extentreports.version>
+        <gson.version>2.11.0</gson.version>
+        <slf4j.version>2.0.16</slf4j.version>
+        <surefire.version>3.5.1</surefire.version>
+
+        <!-- Runtime parameters (overridable via -DbaseUrl=... -Dheadless=true -DofflineCdn=true) -->
+        <baseUrl>http://localhost:3000</baseUrl>
+        <headless>true</headless>
+        <offlineCdn>false</offlineCdn>
+        <junit.groups></junit.groups>
+        <testng.suite.file>src/test/resources/testng.xml</testng.suite.file>
+    </properties>
+
+    <dependencies>
+        <!-- 1. JUnit 5 (Jupiter) for Y3 Controller & Integration Testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 2. TestNG Framework for Y4/Y5 Suite & Group Management -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 3. Selenium WebDriver 4 (Built-in Selenium Manager resolves ChromeDriver automatically) -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 4. ExtentReports 5 for Rich HTML Visual Test Reports (Y5 Artifact) -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>${extentreports.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 5. Gson for JSON API Assertion in JUnit Controller Tests -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>${gson.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Clean console logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <!-- Dual Surefire Executions: Runs BOTH JUnit 5 (Y3) and TestNG Selenium (Y4) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <baseUrl>${baseUrl}</baseUrl>
+                        <headless>${headless}</headless>
+                        <offlineCdn>${offlineCdn}</offlineCdn>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <!-- Default execution: TestNG + Selenium WebDriver UI Tests (Y4 & ExtentReport) -->
+                    <execution>
+                        <id>default-test</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <suiteXmlFiles>
+                                <suiteXmlFile>${testng.suite.file}</suiteXmlFile>
+                            </suiteXmlFiles>
+                            <properties>
+                                <property>
+                                    <name>usedefaultlisteners</name>
+                                    <value>true</value>
+                                </property>
+                            </properties>
+                        </configuration>
+                    </execution>
+
+                    <!-- Second execution: JUnit 5 Controller & Business Rule Tests (Y3) -->
+                    <execution>
+                        <id>junit5-controller-tests</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>**/*JUnitTest.java</include>
+                            </includes>
+                            <groups>${junit.groups}</groups>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-junit-platform</artifactId>
+                        <version>${surefire.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-testng</artifactId>
+                        <version>${surefire.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Run ONLY smoke tests: mvn test -Psmoke -->
+        <profile>
+            <id>smoke</id>
+            <properties>
+                <junit.groups>smoke</junit.groups>
+                <testng.suite.file>src/test/resources/testng-smoke.xml</testng.suite.file>
+            </properties>
+        </profile>
+
+        <!-- Run ONLY JUnit 5 Controller tests (Y3): mvn test -Pjunit -->
+        <profile>
+            <id>junit</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>default-test</id>
+                                <phase>none</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Run ONLY TestNG Selenium UI tests (Y4): mvn test -Pselenium -->
+        <profile>
+            <id>selenium</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>junit5-controller-tests</id>
+                                <phase>none</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

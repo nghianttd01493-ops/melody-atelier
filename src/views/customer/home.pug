@@ -1,0 +1,183 @@
+extends ../layouts/main
+
+block header
+  //- Homepage uses the Hero3DStage integrated showroom header
+
+block content
+  include ../partials/product-card
+
+  //- 1. Monumental 3D Showcase Stage + Watermark + Warm Studio Spotlight
+  #hero-3d-stage
+
+  //- 2. Editorial Instrument Categories with Cursor-Tracking Tilted Image Preview
+  section#editorial-categories(class="py-24 lg:py-28 border-t border-white/[0.08] bg-obsidian-950 relative")
+    .container
+      div(class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start")
+        div(class="lg:col-span-5 lg:sticky lg:top-24")
+          p(class="text-xs font-medium text-primary-400 mb-3") Danh mục nhạc cụ
+          h2(class="text-3xl sm:text-4xl lg:text-5xl font-heading font-medium text-ink-primary leading-[1.12]")
+            | Chế tác cho
+            br
+            span(class="text-primary-400") mọi thanh âm
+          p(class="text-sm sm:text-base text-ink-secondary mt-5 leading-relaxed max-w-md")
+            | Di chuột qua từng danh mục để xem trước tuyển tập nhạc cụ đặc trưng — từ đàn gỗ thủ công đến thiết bị phòng thu.
+          a(class="inline-flex items-center gap-2.5 mt-8 text-sm font-medium text-ink-primary hover:text-primary-400 transition-colors" href="/products")
+            span Xem toàn bộ danh mục
+            i(class="fas fa-arrow-right text-xs text-primary-400")
+
+        div#editorial-category-list(class="lg:col-span-7 border-t border-white/[0.08]")
+          each cat, idx in categories
+            a(class="group relative flex items-center justify-between py-6 sm:py-7 border-b border-white/[0.08] hover:border-primary-500/55 transition-colors duration-200"
+              href=`/category/${cat.slug}`
+              data-category-preview="true"
+              data-preview-img=cat.preview_image
+              data-preview-caption=cat.preview_caption
+              data-preview-index=String(idx + 1).padStart(2, '0')
+            )
+              div(class="flex items-baseline gap-6 sm:gap-8")
+                span(class="font-mono text-sm sm:text-base text-ink-muted group-hover:text-primary-400 group-hover:font-medium transition-colors duration-150 tnum w-7")= String(idx + 1).padStart(2, '0')
+                h3(class="text-2xl sm:text-3xl lg:text-[34px] font-heading font-medium text-ink-primary group-hover:text-primary-300 transition-colors duration-150")= cat.name
+              div(class="flex items-center gap-5")
+                span(class="text-xs font-mono text-ink-muted group-hover:text-ink-secondary transition-colors tnum")= `${cat.count} sản phẩm`
+                i(class="fas fa-arrow-right text-xs text-ink-muted group-hover:text-primary-400 transition-colors")
+
+    //- Floating Editorial Preview Card (Desktop pointer-tracking + velocity tilt)
+    div#category-editorial-preview(class="hidden lg:block fixed top-0 left-0 z-40 pointer-events-none opacity-0 transition-opacity duration-200 will-change-transform")
+      div(class="w-60 rounded-xl overflow-hidden bg-[#161614] border border-primary-500/40 shadow-elevated")
+        div(class="aspect-[4/5] gallery-pedestal flex items-center justify-center p-5 relative")
+          img#category-preview-img(class="gallery-pedestal-img w-full h-full object-contain" src="/images/instruments/gibson-lp50s.jpg" alt="")
+          span#category-preview-idx(class="absolute top-3 left-3 font-mono text-xs text-primary-400 bg-obsidian-950/85 px-2 py-0.5 rounded border border-primary-500/25 tnum") 01
+        div(class="px-4 py-3 bg-[#121110] border-t border-white/[0.08]")
+          p#category-preview-caption(class="text-xs font-medium text-ink-primary truncate") Gibson Les Paul Standard 50s
+
+  //- 3. Featured Products — Asymmetric Editorial Bento Grid (1 Hero Left + 1 Wide Top Right + 2 Compact Bottom Right)
+  section(class="py-24 lg:py-28 border-t border-white/[0.08] bg-obsidian-900")
+    .container
+      div(class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12")
+        div
+          p(class="text-xs font-medium text-primary-400 mb-2") Tuyển chọn nghệ sĩ
+          h2(class="text-3xl sm:text-4xl font-heading font-medium text-ink-primary leading-tight")
+            | Nhạc cụ nổi bật
+        a(class="inline-flex items-center gap-2 text-sm text-ink-secondary hover:text-primary-400 transition-colors" href="/products?sort=featured")
+          span Xem tất cả
+          i(class="fas fa-arrow-right text-xs")
+
+      if featuredProducts && featuredProducts.length >= 4
+        - var heroProd = featuredProducts[0]
+        - var wideProd = featuredProducts[1]
+        - var pairProds = [featuredProducts[2], featuredProducts[3]]
+
+        div(class="grid grid-cols-1 lg:grid-cols-12 gap-6")
+          //- LEFT 6 COLS: Monumental Hero Feature Piece
+          article(class="lg:col-span-6 group flex flex-col justify-between bg-[#161614] border border-white/[0.08] hover:border-primary-500/45 rounded-2xl overflow-hidden transition-colors duration-200")
+            a(class="block relative flex-1 min-h-[360px] sm:min-h-[440px] gallery-pedestal overflow-hidden" href=`/product/${heroProd.slug}`)
+              div(class="w-full h-full flex items-center justify-center p-8 sm:p-10")
+                img(class="gallery-pedestal-img max-h-[380px] w-full object-contain" src=heroProd.image_url alt=heroProd.name loading="lazy")
+              span(class="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-obsidian-950/90 border border-primary-500/30 text-xs font-mono text-primary-400") Tiêu điểm showroom
+
+            div(class="p-6 sm:p-8 border-t border-white/[0.08] space-y-5")
+              div
+                if heroProd.brand
+                  p(class="text-xs font-medium text-primary-400 mb-1.5")= heroProd.brand.name
+                a.block(href=`/product/${heroProd.slug}`)
+                  h3(class="text-2xl sm:text-3xl font-heading font-medium text-ink-primary group-hover:text-primary-300 transition-colors leading-snug")= heroProd.name
+                p(class="text-sm text-ink-secondary mt-2.5 leading-relaxed line-clamp-2")= heroProd.short_description
+
+              div(class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]")
+                div
+                  p(class="text-2xl font-heading font-medium text-primary-400 tnum")= formatPrice(heroProd.price)
+                  p(class="text-xs text-ink-muted mt-0.5") Bảo hành chính hãng 24 tháng
+                div(class="flex items-center gap-2.5")
+                  a(class="btn-secondary btn-sm" href=`/product/${heroProd.slug}`) Chi tiết
+                  button(class="btn-primary btn-sm" type="button" data-add-cart-product=JSON.stringify(heroProd))
+                    i(class="fas fa-plus text-[10px]")
+                    span Thêm vào giỏ
+
+          //- RIGHT 6 COLS: Top Wide Horizontal Piece + Bottom Dual Gallery Pair
+          div(class="lg:col-span-6 flex flex-col gap-6")
+            //- Wide Horizontal Bento Card
+            article(class="group grid grid-cols-1 sm:grid-cols-12 bg-[#161614] border border-white/[0.08] hover:border-primary-500/45 rounded-2xl overflow-hidden transition-colors duration-200")
+              a(class="sm:col-span-6 gallery-pedestal flex items-center justify-center p-6 min-h-[210px] overflow-hidden" href=`/product/${wideProd.slug}`)
+                img(class="gallery-pedestal-img max-h-44 w-full object-contain" src=wideProd.image_url alt=wideProd.name loading="lazy")
+              div(class="sm:col-span-6 p-6 flex flex-col justify-between gap-4 border-t sm:border-t-0 sm:border-l border-white/[0.08]")
+                div
+                  if wideProd.brand
+                    p(class="text-xs font-medium text-primary-400 mb-1")= wideProd.brand.name
+                  a.block(href=`/product/${wideProd.slug}`)
+                    h3(class="text-xl font-heading font-medium text-ink-primary group-hover:text-primary-300 transition-colors leading-snug")= wideProd.name
+                  p(class="text-xs text-ink-secondary mt-2 leading-relaxed line-clamp-2")= wideProd.short_description
+                div(class="flex items-center justify-between gap-3 pt-3 border-t border-white/[0.08]")
+                  p(class="text-lg font-medium text-ink-primary tnum")= formatPrice(wideProd.price)
+                  button(class="h-8 px-3 rounded-lg bg-obsidian-800 hover:bg-primary-500 text-ink-primary hover:text-obsidian-950 border border-white/[0.1] hover:border-primary-500 text-xs font-medium transition-colors inline-flex items-center gap-1.5"
+                    type="button"
+                    data-add-cart-product=JSON.stringify(wideProd)
+                  )
+                    i(class="fas fa-plus text-[10px]")
+                    span Thêm
+
+            //- Bottom Pair of Compact Dark Pedestal Cards
+            div(class="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1")
+              each product in pairProds
+                +productCard(product)
+      else
+        div(class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6")
+          each product in featuredProducts
+            +productCard(product)
+
+  //- 4. Tactile Hardware Web Audio Synthesizer
+  #sound-lab-root
+
+  //- 5. New Arrivals
+  section(class="py-24 lg:py-28 border-t border-white/[0.08] bg-obsidian-900")
+    .container
+      div(class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12")
+        div
+          p(class="text-xs font-medium text-primary-400 mb-2") Mới nhập showroom
+          h2(class="text-3xl sm:text-4xl font-heading font-medium text-ink-primary leading-tight")
+            | Phiên bản mới nhất
+        a(class="inline-flex items-center gap-2 text-sm text-ink-secondary hover:text-primary-400 transition-colors" href="/products?sort=newest")
+          span Xem hàng mới
+          i(class="fas fa-arrow-right text-xs")
+
+      div(class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6")
+        each product in newProducts
+          +productCard(product)
+
+  //- 6. Brand Partners
+  section(class="py-20 border-t border-white/[0.08] bg-obsidian-950")
+    .container
+      p(class="text-center text-xs text-ink-muted mb-10")
+        | Đối tác phân phối chính hãng
+      div(class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-8 items-center")
+        each brand in brands
+          a(class="flex items-center justify-center py-3 opacity-55 hover:opacity-100 transition-opacity duration-150" href=`/products?brand=${brand.id}` title=brand.name)
+            img(class="h-7 object-contain" src=brand.logo_url alt=brand.name)
+
+  //- 7. Craftsmanship Pillars
+  section(class="py-24 lg:py-28 border-t border-white/[0.08] bg-obsidian-950")
+    .container
+      div(class="max-w-2xl mb-14")
+        p(class="text-xs font-medium text-primary-400 mb-2") Chuẩn mực phục vụ
+        h2(class="text-3xl sm:text-4xl font-heading font-medium text-ink-primary leading-tight")
+          | Cam kết chất lượng trên từng chi tiết
+
+      div(class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/[0.08] border-y border-white/[0.08]")
+        each item, i in [{title:'Chính hãng 100%', desc:'Nhập khẩu nguyên thùng đầy đủ CO/CQ từ Yamaha, Fender, Gibson, Roland và Taylor.'},{title:'Ảnh studio và thử âm', desc:'Quan sát chi tiết hoàn thiện và nghe thử âm sắc trực tiếp trước khi lựa chọn.'},{title:'Setup và bảo hành 24 tháng', desc:'Căn chỉnh action, lên dây và bảo dưỡng định kỳ bởi đội ngũ kỹ thuật viên.'},{title:'Vận chuyển chống sốc', desc:'Đóng gói 3 lớp chuyên dụng cho nhạc cụ, bảo hiểm 100% giá trị đơn hàng.'}]
+          div(class="py-8 sm:px-6 lg:first:pl-0 lg:last:pr-0")
+            span(class="font-mono text-xs text-primary-400 block mb-4 tnum")= `0${i + 1}`
+            h3(class="font-heading font-medium text-lg text-ink-primary mb-2.5")= item.title
+            p(class="text-sm text-ink-secondary leading-relaxed")= item.desc
+
+  //- 8. Collector Newsletter Invitation
+  section(class="py-24 lg:py-28 border-t border-white/[0.08] bg-obsidian-900")
+    .container
+      div(class="max-w-xl mx-auto text-center")
+        p(class="text-xs font-medium text-primary-400 mb-2") Bản tin showroom
+        h2(class="text-3xl sm:text-4xl font-heading font-medium text-ink-primary leading-tight")
+          | Nhận ưu đãi 500.000đ cho đơn đầu tiên
+        p(class="text-sm text-ink-secondary mt-3 mb-8 leading-relaxed")
+          | Nhận thông báo về phiên bản giới hạn và lịch thử đàn trực tiếp tại showroom.
+        form#newsletter-form(class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto")
+          input(class="form-input flex-1" type="email" name="email" placeholder="Email của bạn" required)
+          button(class="btn-primary shrink-0" type="submit")
+            span Nhận mã

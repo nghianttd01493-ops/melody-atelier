@@ -1,0 +1,69 @@
+extends ../layouts/admin
+include ../partials/alert
+
+block content
+  div(class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6")
+    div
+      h1.text-2xl.font-heading.font-medium.text-ink-primary Quản lý danh mục
+      p.text-sm.text-ink-secondary.mt-1 Tổ chức các nhóm nhạc cụ tại Showroom
+    button.btn-primary(type="button" onclick="openCategoryModal()")
+      i.fas.fa-plus
+      | Thêm danh mục
+
+  .glass-card.overflow-hidden
+    .table-container.border-0
+      table.data-table
+        thead
+          tr
+            th ID
+            th Icon
+            th Tên danh mục
+            th Slug
+            th Số sản phẩm
+            th.text-right Thao tác
+        tbody
+          each cat in categories
+            tr
+              td.font-mono.text-xs.text-ink-secondary ##{cat.id}
+              td
+                div(class="w-9 h-9 rounded-xl bg-primary-500/15 border border-primary-500/30 flex items-center justify-center text-primary-400")
+                  i(class=cat.icon)
+              td.font-semibold.text-ink-primary= cat.name
+              td
+                code(class="text-xs font-mono px-2 py-1 rounded bg-white/5 text-ink-secondary")= cat.slug
+              td
+                span.badge-info #{cat.count} sản phẩm
+              td.text-right
+                button.btn-ghost.btn-sm(type="button" data-edit-cat=JSON.stringify(cat) onclick="openCategoryModal(JSON.parse(this.dataset.editCat))")
+                  i.fas.fa-edit
+                button.btn-ghost.btn-sm.text-rose-400.delete-btn(type="button" data-name=cat.name data-delete-url=`/admin/categories/${cat.id}`)
+                  i.fas.fa-trash
+
+  +modal('cat-modal', 'Thêm / Sửa danh mục')
+    form#cat-form(action="/admin/categories" method="POST")
+      input(type="hidden" name="id" value="")
+      .form-group
+        label.form-label Tên danh mục *
+        input.form-input(type="text" name="name" required)
+      .form-group
+        label.form-label Slug *
+        input.form-input.font-mono(type="text" name="slug" required)
+      .form-group
+        label.form-label Biểu tượng FontAwesome
+        input.form-input.font-mono(type="text" name="icon" value="fas fa-music")
+      .flex.justify-end.gap-3
+        button.btn-ghost(type="button" onclick="closeModal('cat-modal')") Hủy
+        button.btn-primary(type="submit") Lưu
+
+block scripts
+  script.
+    function openCategoryModal(cat) {
+      const form = document.getElementById('cat-form');
+      if (form) {
+        form.querySelector('[name="id"]').value = cat ? cat.id : '';
+        form.querySelector('[name="name"]').value = cat ? cat.name : '';
+        form.querySelector('[name="slug"]').value = cat ? cat.slug : '';
+        form.querySelector('[name="icon"]').value = cat ? (cat.icon || 'fas fa-music') : 'fas fa-music';
+      }
+      openModal('cat-modal');
+    }

@@ -1,0 +1,43 @@
+{
+  "name": "melody-music",
+  "version": "1.0.0",
+  "description": "MELODY MUSIC - Website bán nhạc cụ trực tuyến",
+  "main": "src/app.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "css:build": "tailwindcss -i src/public/css/input.css -o src/public/css/style.css --minify",
+    "css:watch": "tailwindcss -i src/public/css/input.css -o src/public/css/style.css --watch",
+    "js:build": "esbuild src/client/index.jsx --bundle --minify --outfile=src/public/js/melody-3d.js --loader:.jsx=jsx",
+    "js:watch": "esbuild src/client/index.jsx --bundle --watch --outfile=src/public/js/melody-3d.js --loader:.jsx=jsx",
+    "build": "npm run js:build && npm run css:build",
+    "dev:full": "concurrently \"npm run css:watch\" \"npm run js:watch\" \"npm run dev\"",
+    "db:seed": "node database/seeds/seed.js",
+    "db:reset": "node database/seeds/seed.js --reset"
+  },
+  "keywords": [
+    "music",
+    "instruments",
+    "ecommerce"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mssql": "^12.8.4",
+    "pug": "^3.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^3.4.19"
+  }
+}

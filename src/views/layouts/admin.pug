@@ -1,0 +1,46 @@
+doctype html
+html(lang="vi" class="dark")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'MELODY • ATELIER — Quản trị'
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css")
+    link(rel="stylesheet" href="/css/style.css")
+  body(class="bg-obsidian-900 text-ink-primary min-h-screen")
+    .flex.min-h-screen
+      include ../partials/admin-sidebar
+
+      div(class="flex-1 flex flex-col overflow-hidden min-w-0")
+        //- Top bar (60px height, quiet chrome)
+        header(class="h-16 bg-obsidian-950 border-b border-white/[0.08] px-6 flex items-center justify-between sticky top-0 z-30")
+          .flex.items-center.gap-4
+            button#sidebar-toggle(class="lg:hidden text-ink-secondary hover:text-ink-primary transition-colors")
+              i.fas.fa-bars.text-base
+            form.relative(action="/admin/orders" method="GET")
+              input(class="form-input pl-9 py-2 w-64 text-sm" type="search" name="q" value=(query && query.q ? query.q : '') placeholder="Tìm đơn hàng, khách hàng")
+              i(class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs")
+          .flex.items-center.gap-4
+            a(class="hidden sm:inline-flex items-center gap-2 text-xs text-ink-secondary hover:text-ink-primary transition-colors" href="/")
+              span Xem showroom
+              i(class="fas fa-arrow-up-right-from-square text-[11px] text-ink-muted")
+            div(class="flex items-center gap-3 pl-4 border-l border-white/[0.08]")
+              div(class="w-8 h-8 rounded-lg bg-obsidian-800 border border-white/[0.1] flex items-center justify-center text-primary-400 text-xs font-medium")= currentUser ? currentUser.name.charAt(0).toUpperCase() : 'A'
+              div(class="hidden sm:block leading-tight")
+                p(class="text-sm font-medium text-ink-primary")= currentUser ? currentUser.name : 'Admin'
+                p(class="text-xs text-ink-muted")= currentUser ? currentUser.email : 'Quản trị viên'
+              a(class="ml-1 text-xs text-ink-muted hover:text-rose-400 transition-colors" href="/logout" title="Đăng xuất")
+                i.fas.fa-sign-out-alt
+
+        main(class="flex-1 overflow-y-auto p-6 lg:p-8 max-w-[1520px] w-full mx-auto")
+          block content
+
+    #toast-container
+    if flash
+      script.
+        window.__MELODY_FLASH__ = !{JSON.stringify(flash)};
+    script(src="/js/main.js")
+    script(src="/js/admin.js")
+    block scripts

@@ -1,0 +1,68 @@
+extends ../layouts/main
+
+block content
+  .container.py-10
+    nav(class="flex items-center text-xs text-ink-secondary mb-6 gap-2")
+      a(class="hover:text-primary-400" href="/") Trang chủ
+      i(class="fas fa-chevron-right text-[10px]")
+      span.text-primary-300.font-semibold Liên hệ & Flagship Showroom
+
+    .mb-10
+      span.badge-primary.mb-2 Hỗ trợ & Trải nghiệm trực tiếp
+      h1(class="text-3xl sm:text-4xl font-heading font-medium text-ink-primary") Liên hệ <span class="text-primary-400">MELODY • ATELIER</span>
+
+    div(class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14")
+      div(class="lg:col-span-7 glass-card p-6 sm:p-8")
+        h2.font-heading.font-bold.text-xl.text-ink-primary.mb-6 Gửi yêu cầu tư vấn / Đặt lịch thử đàn
+        form(action="/contact" method="POST")
+          div(class="grid grid-cols-1 sm:grid-cols-2 gap-4")
+            .form-group
+              label.form-label Họ và tên *
+              input.form-input(type="text" name="name" value=(currentUser ? currentUser.name : '') placeholder="Nguyễn Văn An" required)
+            .form-group
+              label.form-label Email *
+              input.form-input(type="email" name="email" value=(currentUser ? currentUser.email : '') placeholder="email@domain.com" required)
+          div(class="grid grid-cols-1 sm:grid-cols-2 gap-4")
+            .form-group
+              label.form-label Số điện thoại *
+              input.form-input(type="tel" name="phone" value=(currentUser ? currentUser.phone : '') placeholder="0901 234 567" required)
+            .form-group
+              label.form-label Chủ đề
+              select.form-select(name="subject")
+                option(value="Tư vấn chọn nhạc cụ") Tư vấn chọn nhạc cụ
+                option(value="Đặt lịch thử đàn tại Showroom") Đặt lịch thử đàn tại Showroom
+                option(value="Bảo hành & Căn chỉnh kỹ thuật") Bảo hành &amp; Căn chỉnh kỹ thuật
+                option(value="Hợp tác doanh nghiệp") Hợp tác doanh nghiệp
+          .form-group
+            label.form-label Nội dung chi tiết *
+            textarea.form-textarea(name="message" placeholder="Hãy chia sẻ dòng nhạc bạn yêu thích hoặc mẫu đàn bạn quan tâm..." required)
+          button.btn-primary.btn-lg(type="submit")
+            i.fas.fa-paper-plane
+            | Gửi yêu cầu ngay
+
+      div(class="lg:col-span-5 space-y-4")
+        each info in [{icon:'fa-map-marker-alt', title:'Flagship Showroom', text:'123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh'},{icon:'fa-phone-alt', title:'Hotline Kỹ thuật & Tư vấn', text:'0123 456 789 (08:30 – 21:30)'},{icon:'fa-envelope', title:'Email Studio', text:'studio@melodymusic.vn'}]
+          .glass-card.p-5.flex.items-start.gap-4
+            div(class="w-12 h-12 rounded-2xl bg-primary-500/15 border border-primary-500/30 flex items-center justify-center shrink-0")
+              i(class=`fas ${info.icon} text-primary-400 text-lg`)
+            div
+              h3.font-heading.font-bold.text-ink-primary= info.title
+              p.text-sm.text-ink-secondary.mt-1= info.text
+
+        div(class="glass-card p-6 relative overflow-hidden h-52 flex items-center justify-center text-center")
+          div(class="pointer-events-none absolute inset-0 bg-obsidian-950/40")
+          .relative.z-10.space-y-2
+            i.fas.fa-location-dot.text-3xl.text-primary-400
+            p.font-heading.font-bold.text-ink-primary Bản đồ Showroom Quận 1
+            p.text-xs.text-ink-secondary Phòng nghe thử cách âm chuẩn phòng thu • Đỗ xe miễn phí
+
+    //- FAQ
+    div(class="glass-card p-6 sm:p-8")
+      h2.font-heading.font-bold.text-2xl.text-ink-primary.mb-6 Câu hỏi thường gặp
+      .space-y-3
+        each faq in [{q:'Tôi có thể nghe thử âm thanh trước khi mua online không?', a:'Có! Trên trang chủ và chi tiết sản phẩm đều tích hợp Showroom 3D tương tác & Web Audio Engine giúp bạn xem 360° và nghe thử âm sắc trực tiếp.'},{q:'Chính sách bảo hành nhạc cụ như thế nào?', a:'Toàn bộ sản phẩm được bảo hành chính hãng 12–24 tháng, kèm miễn phí căn chỉnh action và bảo dưỡng định kỳ tại showroom.'},{q:'Giao hàng đi tỉnh có an toàn cho đàn Guitar / Piano không?', a:'Melody Music sử dụng thùng carton 5 lớp kết hợp xốp định hình chống sốc và bảo hiểm 100% giá trị đơn hàng trong quá trình vận chuyển.'}]
+          div(class="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden")
+            button(class="accordion-toggle w-full flex items-center justify-between p-4 text-left font-semibold text-ink-primary hover:bg-white/[0.04]" type="button")
+              span= faq.q
+              i.fas.fa-chevron-down.accordion-icon.text-xs.text-primary-400.transition-transform
+            .hidden.px-4.pb-4.text-sm.text-ink-secondary.leading-relaxed= faq.a

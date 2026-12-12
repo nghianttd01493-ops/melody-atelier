@@ -1,0 +1,72 @@
+extends ../layouts/admin
+
+block content
+  div(class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6")
+    div
+      .flex.items-center.gap-3
+        a.btn-ghost.btn-sm(href="/admin/orders")
+          i.fas.fa-arrow-left
+        h1.text-2xl.font-heading.font-medium.text-ink-primary Đơn hàng ##{order.id}
+        span(class=`badge-${statusColors[order.status] || 'info'}`)= statusLabels[order.status] || order.status
+      p.text-xs.text-ink-secondary.mt-1.ml-10 Ngày đặt: #{formatDate(order.created_at)}
+    .flex.items-center.gap-2
+      select.form-select.w-44(name="status")
+        option(value="pending" selected=(order.status === 'pending')) Chờ xác nhận
+        option(value="confirmed" selected=(order.status === 'confirmed')) Đã xác nhận
+        option(value="preparing" selected=(order.status === 'preparing')) Đang chuẩn bị
+        option(value="shipping" selected=(order.status === 'shipping')) Đang giao hàng
+        option(value="completed" selected=(order.status === 'completed')) Hoàn thành
+        option(value="cancelled" selected=(order.status === 'cancelled')) Đã hủy
+      button.btn-primary.btn-sm.status-update-btn(type="button" data-order-id=order.id) Cập nhật
+      button#print-order.btn-glass.btn-sm(type="button")
+        i.fas.fa-print
+        | In
+
+  div(class="grid grid-cols-1 lg:grid-cols-3 gap-6")
+    div(class="lg:col-span-2 space-y-6")
+      .glass-card.overflow-hidden
+        div(class="px-6 py-4 border-b border-white/10")
+          h2.font-heading.font-bold.text-ink-primary Danh sách sản phẩm
+        .table-container.border-0
+          table.data-table
+            thead
+              tr
+                th Sản phẩm
+                th SKU
+                th Đơn giá
+                th.text-center SL
+                th.text-right Thành tiền
+            tbody
+              each item in order.items
+                tr
+                  td
+                    .flex.items-center.gap-3
+                      div(class="w-12 h-12 rounded-xl gallery-pedestal p-1 border border-white/[0.08] shrink-0 flex items-center justify-center overflow-hidden")
+                        img(class="gallery-pedestal-img w-full h-full object-contain" src=item.product.image_url alt=item.product.name)
+                      span.font-semibold.text-ink-primary= item.product.name
+                  td.font-mono.text-xs.text-ink-secondary= item.product.sku
+                  td= formatPrice(item.price)
+                  td.text-center= item.quantity
+                  td.text-right.font-bold.text-primary-400= formatPrice(item.price * item.quantity)
+
+      .glass-card.p-6
+        h2.font-heading.font-bold.text-ink-primary.mb-4 Thanh toán
+        .space-y-2.text-sm
+          .flex.justify-between.text-ink-secondary
+            span Tạm tính
+            span.text-ink-primary= formatPrice(order.total_amount)
+          .flex.justify-between.text-ink-secondary
+            span Phí vận chuyển
+            span.text-emerald-400= order.shipping_fee > 0 ? formatPrice(order.shipping_fee) : 'Miễn phí'
+          div(class="flex justify-between pt-3 border-t border-white/10")
+            span.font-bold.text-ink-primary Tổng thanh toán
+            span.text-xl.font-heading.font-medium.text-primary-400= formatPrice(order.final_amount)
+
+    .space-y-6
+      .glass-card.p-6.space-y-3.text-sm
+        h2.font-heading.font-bold.text-ink-primary Thông tin giao hàng
+        p.font-semibold.text-primary-300= order.recipient_name
+        p.text-ink-secondary= order.recipient_phone
+        p.text-ink-secondary= order.shipping_address
+        if order.note
+          p(class="p-3 rounded-xl bg-primary-500/10 border border-primary-500/20 text-primary-300 text-xs")= order.note

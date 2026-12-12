@@ -1,0 +1,68 @@
+//- High-Craft Acoustic Gallery Product Card (Zero White Box — Dark #1A1917 Spotlight Pedestal)
+mixin productCard(product)
+  article(class="group relative flex flex-col h-full bg-[#161614] border border-white/[0.08] rounded-xl overflow-hidden transition-colors duration-200 ease-studio hover:border-primary-500/45")
+    //- Dark Gallery Spotlight Pedestal
+    a(class="block relative overflow-hidden gallery-pedestal" href=`/product/${product.slug}`)
+      .aspect-square.relative.overflow-hidden.flex.items-center.justify-center.p-6
+        img(class="gallery-pedestal-img w-full h-full object-contain"
+          src=product.image_url
+          alt=product.name
+          loading="lazy"
+        )
+
+      //- Restrained Status Label
+      if product.status === 'out_of_stock'
+        div(class="absolute top-3 left-3 z-10")
+          span(class="px-2 py-0.5 rounded-md bg-obsidian-950/90 text-xs font-medium text-[#f28487] border border-[#e5484d]/30") Hết hàng
+      else if product.discount_percent
+        div(class="absolute top-3 left-3 z-10")
+          span(class="px-2 py-0.5 rounded-md bg-obsidian-950/90 text-primary-400 text-xs font-mono font-medium border border-primary-500/25 tnum") -#{product.discount_percent}%
+
+      //- Quiet Favorite Action
+      - var isCardFav = (favoriteIds || []).includes(product.id)
+      div(class="absolute top-3 right-3 z-10 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150")
+        button(class="w-8 h-8 rounded-lg bg-obsidian-950/85 border border-white/15 text-ink-primary flex items-center justify-center hover:bg-primary-500 hover:text-obsidian-950 hover:border-primary-500 transition-colors toggle-favorite"
+          type="button"
+          title="Yêu thích"
+          data-product-id=product.id
+          onclick="event.preventDefault(); event.stopPropagation();"
+        )
+          i(class=`${isCardFav ? 'fas text-primary-400' : 'far'} fa-heart text-xs`)
+
+    //- Typography & Pricing
+    div(class="p-5 flex-1 flex flex-col justify-between gap-4 border-t border-white/[0.06]")
+      div
+        if product.brand
+          p(class="text-xs text-primary-400 font-medium mb-1")= product.brand.name
+
+        a.block(href=`/product/${product.slug}`)
+          h3(class="text-base font-heading font-medium text-ink-primary line-clamp-2 group-hover:text-primary-300 transition-colors leading-snug")= product.name
+
+        if product.rating
+          div(class="flex items-center gap-1.5 mt-2")
+            .star-rating
+              - for (var i = 1; i <= 5; i++)
+                if i <= Math.floor(product.rating)
+                  i(class="fas fa-star text-[11px]")
+                else if i - 0.5 <= product.rating
+                  i(class="fas fa-star-half-alt text-[11px]")
+                else
+                  i(class="far fa-star text-[11px]")
+            span(class="text-xs text-ink-muted font-mono tnum") (#{product.review_count})
+
+      div(class="flex items-end justify-between gap-3 pt-4 border-t border-white/[0.08]")
+        div
+          p(class="text-base sm:text-lg font-medium text-ink-primary tnum")= formatPrice(product.price)
+          if product.original_price && product.original_price > product.price
+            p(class="text-xs text-ink-muted line-through mt-0.5 tnum")= formatPrice(product.original_price)
+
+        if product.status !== 'out_of_stock'
+          button(class="h-8 px-3 rounded-lg bg-obsidian-800 hover:bg-primary-500 text-ink-primary hover:text-obsidian-950 border border-white/[0.1] hover:border-primary-500 text-xs font-medium transition-colors duration-150 inline-flex items-center gap-1.5 active:scale-[0.98]"
+            type="button"
+            data-add-cart-product=JSON.stringify(product)
+            title="Thêm vào giỏ hàng"
+          )
+            i(class="fas fa-plus text-[10px]")
+            span Thêm
+        else
+          span(class="text-xs text-ink-muted") Hết hàng

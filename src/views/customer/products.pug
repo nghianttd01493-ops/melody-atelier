@@ -1,0 +1,168 @@
+extends ../layouts/main
+
+block content
+  include ../partials/product-card
+  include ../partials/pagination
+  include ../partials/alert
+
+  - var baseFilterUrl = currentCategory ? `/category/${currentCategory.slug}` : '/products'
+  - var activeSort = (filters && filters.sort) || 'newest'
+  - var activeBrands = selectedBrands || []
+  - var chips = activeFilterChips || []
+
+  .container.py-8
+    //- Breadcrumb
+    nav(class="flex items-center text-xs text-ink-muted mb-6 gap-2" aria-label="Breadcrumb")
+      a(class="hover:text-ink-primary transition-colors" href="/") Trang chủ
+      i(class="fas fa-chevron-right text-[10px]")
+      if currentCategory
+        a(class="hover:text-ink-primary transition-colors" href="/products") Bộ sưu tập
+        i(class="fas fa-chevron-right text-[10px]")
+        span(class="text-ink-primary font-medium")= currentCategory.name
+      else
+        span(class="text-ink-primary font-medium") Bộ sưu tập nhạc cụ
+
+    //- Quiet Architectural Page Header
+    div(class="rounded-2xl p-6 sm:p-8 mb-8 border border-white/[0.08] bg-obsidian-850")
+      div(class="flex flex-col md:flex-row md:items-end justify-between gap-6")
+        div
+          p(class="text-xs font-medium text-primary-400 mb-2")= currentCategory ? 'Danh mục sản phẩm' : 'Bộ sưu tập'
+          h1(class="text-3xl sm:text-4xl font-heading font-medium text-ink-primary leading-tight")
+            if filters && filters.q
+              | Kết quả cho "#{filters.q}"
+            else
+              = currentCategory ? currentCategory.name : 'Tất cả nhạc cụ và phụ kiện'
+          p(class="text-sm text-ink-secondary mt-2 max-w-2xl leading-relaxed") Nhạc cụ chính hãng chụp ảnh studio nguyên bản kèm thông số kỹ thuật và mẫu âm thanh trực tiếp.
+        div(class="shrink-0 flex items-baseline gap-2 border-l border-white/[0.08] md:pl-6")
+          span(class="font-heading font-medium text-primary-400 text-3xl tnum")= totalProducts
+          span(class="text-xs text-ink-muted") sản phẩm
+
+    .flex.items-start.gap-8
+      //- Filters Sidebar (Desktop)
+      aside(class="hidden lg:block w-64 flex-shrink-0 sticky top-24")
+        form(action=baseFilterUrl method="GET" class="rounded-xl bg-obsidian-850 border border-white/[0.08] p-5 space-y-6")
+          if filters && filters.q
+            input(type="hidden" name="q" value=filters.q)
+          input(type="hidden" name="sort" value=activeSort)
+          div
+            h3(class="text-sm font-medium text-ink-primary mb-3") Danh mục
+            .space-y-2
+              each cat in categories
+                a(class="flex items-center justify-between py-1 text-sm transition-colors"
+                  href=`/category/${cat.slug}`
+                  class=(currentCategory && currentCategory.slug === cat.slug ? 'text-primary-400 font-medium' : 'text-ink-secondary hover:text-ink-primary')
+                )
+                  span= cat.name
+                  span(class="font-mono text-xs text-ink-muted tnum")= cat.count
+
+          div(class="border-t border-white/[0.08] pt-5")
+            h3(class="text-sm font-medium text-ink-primary mb-3") Thương hiệu
+            .space-y-2.max-h-52.overflow-y-auto.pr-1
+              each brand in brands
+                label(class="flex items-center gap-2.5 cursor-pointer group")
+                  input(class="w-4 h-4 rounded border-white/20 bg-obsidian-950 text-primary-500 focus:ring-primary-500"
+                    type="checkbox"
+                    name="brand"
+                    value=brand.id
+                    checked=activeBrands.includes(brand.id)
+                  )
+                  span(class="text-sm text-ink-secondary group-hover:text-ink-primary transition-colors")= brand.name
+
+          div(class="border-t border-white/[0.08] pt-5")
+            h3(class="text-sm font-medium text-ink-primary mb-3") Khoảng giá
+            div(class="grid grid-cols-2 gap-2")
+              input(class="form-input text-xs py-2 tnum" type="number" name="min_price" value=(filters && filters.minPrice ? filters.minPrice : '') placeholder="Từ (đ)")
+              input(class="form-input text-xs py-2 tnum" type="number" name="max_price" value=(filters && filters.maxPrice ? filters.maxPrice : '') placeholder="Đến (đ)")
+
+          div(class="border-t border-white/[0.08] pt-5")
+            label.flex.items-center.justify-between.cursor-pointer
+              span(class="text-sm text-ink-secondary") Chỉ hiện còn hàng
+              input(class="w-4 h-4 rounded text-primary-500 bg-obsidian-950 border-white/20" type="checkbox" name="in_stock" value="1" checked=(filters && filters.inStock))
+
+          .flex.gap-2.pt-1
+            button(class="btn-primary flex-1 btn-sm" type="submit") Áp dụng
+            a(class="btn-secondary btn-sm" href=baseFilterUrl) Xóa
+
+      //- Product Grid Area
+      .flex-1.min-w-0
+        div(class="flex flex-wrap items-center justify-between gap-4 mb-5")
+          button(class="lg:hidden btn-secondary btn-sm inline-flex items-center gap-2" type="button" onclick="openModal('mobile-filter-modal')")
+            i.fas.fa-sliders.text-xs.text-primary-400
+            span Bộ lọc
+            if chips.length > 0
+              span(class="px-1.5 py-0.5 rounded bg-primary-500 text-obsidian-950 font-mono text-[10px] font-bold tnum")= chips.length
+
+          .flex.items-center.gap-3.ml-auto
+            form(action=baseFilterUrl method="GET" class="flex items-center gap-2")
+              if filters && filters.q
+                input(type="hidden" name="q" value=filters.q)
+              each bId in activeBrands
+                input(type="hidden" name="brand" value=bId)
+              if filters && filters.minPrice
+                input(type="hidden" name="min_price" value=filters.minPrice)
+              if filters && filters.maxPrice
+                input(type="hidden" name="max_price" value=filters.maxPrice)
+              if filters && filters.inStock
+                input(type="hidden" name="in_stock" value="1")
+              select(class="form-select text-xs py-2 w-44" name="sort" onchange="this.form.submit()")
+                option(value="newest" selected=(activeSort === 'newest')) Mới nhất
+                option(value="featured" selected=(activeSort === 'featured')) Nổi bật nhất
+                option(value="price_asc" selected=(activeSort === 'price_asc')) Giá tăng dần
+                option(value="price_desc" selected=(activeSort === 'price_desc')) Giá giảm dần
+
+        //- Active Filter Chips Bar
+        if chips.length > 0
+          div(class="flex flex-wrap items-center gap-2 mb-6" data-active-filter-chips)
+            span(class="text-xs text-ink-muted mr-1") Đang lọc:
+            each chip in chips
+              a(class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-obsidian-850 border border-primary-500/30 text-xs text-primary-300 hover:bg-primary-500/15 transition-colors" href=chip.removeUrl)
+                span= chip.label
+                i(class="fas fa-times text-[10px] opacity-75")
+            a(class="text-xs text-ink-muted hover:text-ink-primary underline ml-1" href=baseFilterUrl) Xóa tất cả
+
+        if products.length > 0
+          div(class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6")
+            each product in products
+              +productCard(product)
+        else
+          div(class="rounded-xl bg-obsidian-850 border border-white/[0.08] p-12 text-center")
+            p(class="text-base text-ink-primary font-medium") Không tìm thấy sản phẩm phù hợp với bộ lọc
+            a(class="btn-primary btn-sm mt-4" href="/products") Xem tất cả sản phẩm
+
+        +pagination(currentPage, totalPages, baseFilterUrl, filterQueryString)
+
+  //- Mobile Filter Drawer Modal
+  +modal('mobile-filter-modal', 'Bộ lọc nhạc cụ')
+    form(action=baseFilterUrl method="GET" class="space-y-6")
+      if filters && filters.q
+        input(type="hidden" name="q" value=filters.q)
+      input(type="hidden" name="sort" value=activeSort)
+      div
+        h4(class="text-sm font-medium text-ink-primary mb-3") Danh mục
+        div(class="flex flex-wrap gap-2")
+          a(class=`px-3 py-1.5 rounded-lg text-xs border ${!currentCategory ? 'bg-primary-500 text-obsidian-950 border-primary-500 font-semibold' : 'bg-obsidian-950 text-ink-secondary border-white/10'}` href="/products") Tất cả
+          each cat in categories
+            a(class=`px-3 py-1.5 rounded-lg text-xs border ${currentCategory && currentCategory.slug === cat.slug ? 'bg-primary-500 text-obsidian-950 border-primary-500 font-semibold' : 'bg-obsidian-950 text-ink-secondary border-white/10'}` href=`/category/${cat.slug}`)= cat.name
+
+      div(class="border-t border-white/10 pt-4")
+        h4(class="text-sm font-medium text-ink-primary mb-3") Thương hiệu
+        div(class="grid grid-cols-2 gap-2.5 max-h-44 overflow-y-auto")
+          each brand in brands
+            label(class="flex items-center gap-2 cursor-pointer")
+              input(class="w-4 h-4 rounded border-white/20 bg-obsidian-950 text-primary-500" type="checkbox" name="brand" value=brand.id checked=activeBrands.includes(brand.id))
+              span(class="text-xs text-ink-secondary")= brand.name
+
+      div(class="border-t border-white/10 pt-4")
+        h4(class="text-sm font-medium text-ink-primary mb-3") Khoảng giá (VNĐ)
+        div(class="grid grid-cols-2 gap-3")
+          input(class="form-input text-xs py-2 tnum" type="number" name="min_price" value=(filters && filters.minPrice ? filters.minPrice : '') placeholder="Từ (đ)")
+          input(class="form-input text-xs py-2 tnum" type="number" name="max_price" value=(filters && filters.maxPrice ? filters.maxPrice : '') placeholder="Đến (đ)")
+
+      div(class="border-t border-white/10 pt-4")
+        label.flex.items-center.justify-between.cursor-pointer
+          span(class="text-sm text-ink-secondary") Chỉ hiện sản phẩm còn hàng
+          input(class="w-4 h-4 rounded text-primary-500 bg-obsidian-950 border-white/20" type="checkbox" name="in_stock" value="1" checked=(filters && filters.inStock))
+
+      div(class="flex gap-3 pt-2")
+        a(class="btn-secondary flex-1 text-center" href=baseFilterUrl) Đặt lại
+        button(class="btn-primary flex-1" type="submit") Áp dụng lọc

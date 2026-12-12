@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+
+# SQLite runtime journal files (keep schema & seed scripts)
+database/*.sqlite-shm
+database/*.sqlite-wal
+
+# Java / Maven build outputs
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS / Office temporary lock files
+~$*
+.DS_Store
+Thumbs.db
