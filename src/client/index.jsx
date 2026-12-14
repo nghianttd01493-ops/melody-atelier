@@ -13,7 +13,18 @@ function mountIsland(id, Component, propsFn) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  mountIsland('hero-3d-stage', Hero3DStage);
+  mountIsland('hero-3d-stage', Hero3DStage, (el) => {
+    let currentUser = null;
+    try {
+      currentUser = JSON.parse(el.dataset.user || 'null');
+    } catch {
+      currentUser = null;
+    }
+    return {
+      currentUser,
+      initialCartCount: Number(el.dataset.cartCount || 0),
+    };
+  });
   mountIsland('sound-lab-root', SoundLabSection);
   mountIsland('product-3d-viewer', Product3DViewer, (el) => {
     try {

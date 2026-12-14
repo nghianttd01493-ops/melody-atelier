@@ -76,7 +76,24 @@ header(class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b bor
                   i(class="fas fa-sign-out-alt w-4 text-center text-xs")
                   | Đăng xuất
       else
-        a(class="h-9 px-4 rounded-lg bg-primary-500 hover:bg-primary-400 text-obsidian-950 font-semibold text-xs inline-flex items-center transition-colors" href="/login") Đăng nhập
+        div(class="relative group" data-user-dropdown)
+          button(class="h-9 px-3.5 rounded-lg bg-primary-500 hover:bg-primary-400 text-obsidian-950 font-semibold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer" type="button" data-user-dropdown-btn aria-expanded="false")
+            i(class="fas fa-user text-[11px]")
+            span Đăng nhập
+            i(class="fas fa-chevron-down text-[10px] opacity-80")
+          div(class="absolute right-0 top-full pt-2 w-56 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-[opacity,transform] duration-150 ease-studio z-50" data-user-dropdown-panel)
+            div(class="rounded-xl bg-obsidian-850 border border-white/[0.12] py-2 shadow-elevated")
+              a(class="flex items-start gap-3 px-4 py-2.5 text-sm text-ink-primary hover:bg-white/[0.06] transition-colors" href="/login")
+                i(class="fas fa-sign-in-alt w-4 text-center text-primary-400 mt-0.5")
+                div
+                  p(class="font-medium text-sm text-ink-primary leading-tight") Đăng nhập
+                  p(class="text-[11px] text-ink-muted mt-0.5") Đã có tài khoản thành viên
+              div(class="border-t border-white/[0.08] my-1")
+              a(class="flex items-start gap-3 px-4 py-2.5 text-sm text-ink-primary hover:bg-white/[0.06] transition-colors" href="/register")
+                i(class="fas fa-user-plus w-4 text-center text-primary-400 mt-0.5")
+                div
+                  p(class="font-medium text-sm text-ink-primary leading-tight") Đăng ký
+                  p(class="text-[11px] text-ink-muted mt-0.5") Tạo tài khoản mới miễn phí
 
   //- Categories navigation strip
   nav(class="border-t border-white/[0.06] hidden lg:block")

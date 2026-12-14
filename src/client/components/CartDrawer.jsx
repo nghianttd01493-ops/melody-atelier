@@ -14,6 +14,7 @@ export default function CartDrawer() {
     document.querySelectorAll('[data-cart-badge]').forEach((el) => {
       el.textContent = count;
     });
+    window.dispatchEvent(new CustomEvent('melody:cart-sync', { detail: { count } }));
   };
 
   const applyCartState = useCallback((data) => {
@@ -213,8 +214,8 @@ export default function CartDrawer() {
             ))
           )}
 
-          {/* Smart Accessory Cross-sell */}
-          {suggestions.length > 0 && (
+          {/* Smart Accessory Cross-sell (only shown when cart has items) */}
+          {items.length > 0 && suggestions.length > 0 && (
             <div className="pt-4 mt-2 border-t border-white/[0.08] space-y-2.5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium text-primary-400">Phụ kiện khuyên dùng đi kèm</p>

@@ -123,15 +123,16 @@ const FLAGSHIP_GUITARS = [
   },
 ];
 
-export default function Hero3DStage() {
+export default function Hero3DStage({ currentUser = null, initialCartCount = 0 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewMode, setViewMode] = useState('3d'); // Default to real-time 360° interactive 3D showcase
   const [isPlaying, setIsPlaying] = useState(false);
   const [isFavorited, setIsFavorited] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSpecsOpen, setIsSpecsOpen] = useState(false);
+  const [isAuthMenuOpen, setIsAuthMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [cartCount, setCartCount] = useState(3);
+  const [cartCount, setCartCount] = useState(Number(initialCartCount) || 0);
   const [autoRotate, setAutoRotate] = useState(true);
   const [isDragging3D, setIsDragging3D] = useState(false);
   const [eqTick, setEqTick] = useState(0);
@@ -139,6 +140,7 @@ export default function Hero3DStage() {
   const playTimerRef = useRef(null);
   const eqIntervalRef = useRef(null);
   const turntableArcRef = useRef(null);
+  const authCloseTimerRef = useRef(null);
 
   const total = FLAGSHIP_GUITARS.length;
   const current = FLAGSHIP_GUITARS[activeIdx];
@@ -195,18 +197,150 @@ export default function Hero3DStage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [activeIdx, handleSelectGuitar, isMenuOpen, isSpecsOpen]);
 
-  // Cart badge sync
+  // Cart badge sync & click-outside auth dropdown
   useEffect(() => {
-    const onCartAdd = (e) => {
-      const qty = e.detail?.quantity || 1;
-      setCartCount((c) => c + qty);
+    const onCartSync = (e) => {
+      if (e.detail && typeof e.detail.count === 'number') {
+        setCartCount(e.detail.count);
+      }
     };
-    window.addEventListener('melody:add-to-cart', onCartAdd);
+    const onDocClick = (e) => {
+      if (!e.target.closest?.('[data-hero-auth-menu]')) {
+        setIsAuthMenuOpen(false);
+      }
+    };
+    window.addEventListener('melody:cart-sync', onCartSync);
+    document.addEventListener('click', onDocClick);
     return () => {
-      window.removeEventListener('melody:add-to-cart', onCartAdd);
+      window.removeEventListener('melody:cart-sync', onCartSync);
+      document.removeEventListener('click', onDocClick);
+      if (authCloseTimerRef.current) clearTimeout(authCloseTimerRef.current);
       stopAudio();
     };
   }, [stopAudio]);
+
+  const renderAuthControl = () => {
+    const handleMouseEnter = () => {
+      if (authCloseTimerRef.current) clearTimeout(authCloseTimerRef.current);
+    };
+    const handleMouseLeave = () => {
+      authCloseTimerRef.current = setTimeout(() => setIsAuthMenuOpen(false), 240);
+    };
+
+    if (currentUser) {
+      const initial = (currentUser.name || 'U').charAt(0).toUpperCase();
+      return (
+        <div
+          className="relative"
+          data-hero-auth-menu="true"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsAuthMenuOpen((v) => !v);
+            }}
+            className="h-9 px-2.5 rounded-lg border border-white/[0.1] bg-[#161513]/80 hover:border-primary-500/50 flex items-center gap-2 text-ink-primary transition-colors cursor-pointer"
+          >
+            <span className="w-6 h-6 rounded bg-obsidian-800 border border-white/[0.12] text-primary-400 flex items-center justify-center text-xs font-medium">
+              {initial}
+            </span>
+            <span className="hidden sm:inline text-xs font-medium text-ink-primary max-w-[110px] truncate">
+              {currentUser.name}
+            </span>
+            <i className="fas fa-chevron-down text-[10px] text-ink-muted" />
+          </button>
+
+          {isAuthMenuOpen && (
+            <div className="absolute right-0 top-full pt-2 w-56 z-50">
+              <div className="rounded-xl bg-[#161513] border border-white/[0.12] py-2 shadow-elevated text-left">
+                <div className="px-4 py-2.5 border-b border-white/[0.08]">
+                  <p className="font-medium text-sm text-ink-primary truncate">{currentUser.name}</p>
+                  <p className="text-xs text-ink-muted truncate mt-0.5">{currentUser.email}</p>
+                </div>
+                <a href="/profile" className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.06] hover:text-ink-primary transition-colors">
+                  <i className="fas fa-user w-4 text-center text-xs text-ink-muted" />
+                  <span>Tài khoản</span>
+                </a>
+                <a href="/orders" className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.06] hover:text-ink-primary transition-colors">
+                  <i className="fas fa-box w-4 text-center text-xs text-ink-muted" />
+                  <span>Đơn hàng</span>
+                </a>
+                <a href="/favorites" className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.06] hover:text-ink-primary transition-colors">
+                  <i className="fas fa-heart w-4 text-center text-xs text-ink-muted" />
+                  <span>Yêu thích</span>
+                </a>
+                {(currentUser.role === 'admin' || currentUser.role === 'staff') && (
+                  <a href="/admin" className="flex items-center gap-2.5 px-4 py-2 text-sm text-primary-400 hover:bg-white/[0.06] transition-colors">
+                    <i className="fas fa-gauge-high w-4 text-center text-xs" />
+                    <span>Trang quản trị</span>
+                  </a>
+                )}
+                <div className="border-t border-white/[0.08] mt-1 pt-1">
+                  <a href="/logout" className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#f28487] hover:bg-[#e5484d]/10 transition-colors">
+                    <i className="fas fa-sign-out-alt w-4 text-center text-xs" />
+                    <span>Đăng xuất</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <div
+        className="relative"
+        data-hero-auth-menu="true"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsAuthMenuOpen((v) => !v);
+          }}
+          className="h-9 px-3.5 rounded-lg bg-primary-500 hover:bg-primary-400 text-obsidian-950 font-semibold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <i className="fas fa-user text-[11px]" />
+          <span>Đăng nhập</span>
+          <i className="fas fa-chevron-down text-[10px] opacity-80" />
+        </button>
+
+        {isAuthMenuOpen && (
+          <div className="absolute right-0 top-full pt-2 w-56 z-50">
+            <div className="rounded-xl bg-[#161513] border border-white/[0.12] py-2 shadow-elevated text-left">
+              <a
+                href="/login"
+                className="flex items-start gap-3 px-4 py-2.5 text-sm text-ink-primary hover:bg-white/[0.06] transition-colors"
+              >
+                <i className="fas fa-sign-in-alt w-4 text-center text-primary-400 mt-0.5" />
+                <div>
+                  <p className="font-medium text-sm text-ink-primary leading-tight">Đăng nhập</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">Đã có tài khoản thành viên</p>
+                </div>
+              </a>
+              <div className="border-t border-white/[0.08] my-1" />
+              <a
+                href="/register"
+                className="flex items-start gap-3 px-4 py-2.5 text-sm text-ink-primary hover:bg-white/[0.06] transition-colors"
+              >
+                <i className="fas fa-user-plus w-4 text-center text-primary-400 mt-0.5" />
+                <div>
+                  <p className="font-medium text-sm text-ink-primary leading-tight">Đăng ký</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">Tạo tài khoản mới miễn phí</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const handleToggleAudio = () => {
     if (isPlaying) {
@@ -275,7 +409,7 @@ export default function Hero3DStage() {
             <a href="/contact" className="hover:text-ink-primary transition-colors">Showroom</a>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a href="/products" className="text-ink-secondary hover:text-ink-primary transition-colors" aria-label="Tìm kiếm">
               <i className="fas fa-search text-xs" />
             </a>
@@ -287,6 +421,7 @@ export default function Hero3DStage() {
               <i className="fas fa-shopping-bag text-xs text-primary-400" />
               <span className="font-mono text-xs text-primary-400 tnum">{cartCount}</span>
             </button>
+            {renderAuthControl()}
           </div>
         </div>
       </header>
@@ -353,6 +488,7 @@ export default function Hero3DStage() {
               <i className="fas fa-shopping-bag text-xs text-primary-400" />
               <span className="font-mono text-xs text-primary-400 tnum">{cartCount}</span>
             </button>
+            {renderAuthControl()}
             <button
               type="button"
               onClick={() => setIsMenuOpen(true)}

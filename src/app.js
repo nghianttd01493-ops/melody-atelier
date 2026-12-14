@@ -36,16 +36,17 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Session
+// Session (session-only cookie; fresh secret per dev boot clears stale browser sessions)
+const sessionSecret =
+  env.NODE_ENV === 'production' ? env.SESSION_SECRET : `${env.SESSION_SECRET}-${Date.now()}`;
 app.use(
   session({
-    secret: env.SESSION_SECRET,
+    secret: sessionSecret,
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      maxAge: 24 * 60 * 60 * 1000,
     },
   })
 );
