@@ -44,35 +44,37 @@ header(class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b bor
 
       //- User
       if currentUser
-        .relative.group
-          button(class="h-9 px-2 rounded-lg flex items-center gap-2 text-ink-secondary hover:text-ink-primary hover:bg-white/[0.05] transition-colors" type="button")
+        div(class="relative group" data-user-dropdown)
+          button(class="h-9 px-2 rounded-lg flex items-center gap-2 text-ink-secondary hover:text-ink-primary hover:bg-white/[0.05] transition-colors cursor-pointer" type="button" data-user-dropdown-btn aria-expanded="false")
             div(class="w-7 h-7 rounded-md bg-obsidian-800 border border-white/[0.12] text-primary-400 flex items-center justify-center text-xs font-medium")= currentUser.name.charAt(0)
             span(class="hidden lg:inline text-sm text-ink-primary")= currentUser.name
             i(class="fas fa-chevron-down text-[10px] text-ink-muted")
-          div(class="absolute right-0 top-full mt-2 w-56 rounded-xl bg-obsidian-850 border border-white/[0.1] py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-[opacity,transform] duration-150 ease-studio z-50 shadow-elevated")
-            div(class="px-4 py-2.5 border-b border-white/[0.08]")
-              p(class="font-medium text-sm text-ink-primary")= currentUser.name
-              p(class="text-xs text-ink-muted truncate mt-0.5")= currentUser.email
-            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/profile")
-              i(class="fas fa-user w-4 text-center text-xs text-ink-muted")
-              | Tài khoản
-            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/orders")
-              i(class="fas fa-box w-4 text-center text-xs text-ink-muted")
-              | Đơn hàng
-            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/addresses")
-              i(class="fas fa-map-marker-alt w-4 text-center text-xs text-ink-muted")
-              | Địa chỉ
-            a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/favorites")
-              i(class="fas fa-heart w-4 text-center text-xs text-ink-muted")
-              | Yêu thích
-            if currentUser.role === 'admin' || currentUser.role === 'staff'
-              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-primary-400 hover:bg-white/[0.05] transition-colors" href="/admin")
-                i(class="fas fa-gauge-high w-4 text-center text-xs")
-                | Trang quản trị
-            div(class="border-t border-white/[0.08] mt-1 pt-1")
-              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-[#f28487] hover:bg-[#e5484d]/10 transition-colors" href="/logout")
-                i(class="fas fa-sign-out-alt w-4 text-center text-xs")
-                | Đăng xuất
+          //- Outer pt-2 wrapper bridges the hover gap so moving mouse down never closes the menu
+          div(class="absolute right-0 top-full pt-2 w-56 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-[opacity,transform] duration-150 ease-studio z-50" data-user-dropdown-panel)
+            div(class="rounded-xl bg-obsidian-850 border border-white/[0.1] py-2 shadow-elevated")
+              div(class="px-4 py-2.5 border-b border-white/[0.08]")
+                p(class="font-medium text-sm text-ink-primary")= currentUser.name
+                p(class="text-xs text-ink-muted truncate mt-0.5")= currentUser.email
+              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/profile")
+                i(class="fas fa-user w-4 text-center text-xs text-ink-muted")
+                | Tài khoản
+              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/orders")
+                i(class="fas fa-box w-4 text-center text-xs text-ink-muted")
+                | Đơn hàng
+              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/addresses")
+                i(class="fas fa-map-marker-alt w-4 text-center text-xs text-ink-muted")
+                | Địa chỉ
+              a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-ink-secondary hover:bg-white/[0.05] hover:text-ink-primary transition-colors" href="/favorites")
+                i(class="fas fa-heart w-4 text-center text-xs text-ink-muted")
+                | Yêu thích
+              if currentUser.role === 'admin' || currentUser.role === 'staff'
+                a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-primary-400 hover:bg-white/[0.05] transition-colors" href="/admin")
+                  i(class="fas fa-gauge-high w-4 text-center text-xs")
+                  | Trang quản trị
+              div(class="border-t border-white/[0.08] mt-1 pt-1")
+                a(class="flex items-center gap-2.5 px-4 py-2 text-sm text-[#f28487] hover:bg-[#e5484d]/10 transition-colors" href="/logout")
+                  i(class="fas fa-sign-out-alt w-4 text-center text-xs")
+                  | Đăng xuất
       else
         a(class="h-9 px-4 rounded-lg bg-primary-500 hover:bg-primary-400 text-obsidian-950 font-semibold text-xs inline-flex items-center transition-colors" href="/login") Đăng nhập
 

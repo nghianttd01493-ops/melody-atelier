@@ -9,6 +9,57 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(window.__MELODY_FLASH__.message, window.__MELODY_FLASH__.type || 'info');
   }
 
+  // ===== User Account Dropdown (Click-Pin + Delayed Close for Smooth Mouse Travel) =====
+  document.querySelectorAll('[data-user-dropdown]').forEach((dropdown) => {
+    const btn = dropdown.querySelector('[data-user-dropdown-btn]');
+    const panel = dropdown.querySelector('[data-user-dropdown-panel]');
+    if (!btn || !panel) return;
+
+    let pinned = false;
+    let closeTimer = null;
+
+    const showPanel = () => {
+      clearTimeout(closeTimer);
+      panel.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+      panel.classList.add('opacity-100', 'visible', 'pointer-events-auto');
+      btn.setAttribute('aria-expanded', 'true');
+    };
+
+    const hidePanel = () => {
+      pinned = false;
+      panel.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+      panel.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
+      btn.setAttribute('aria-expanded', 'false');
+    };
+
+    dropdown.addEventListener('mouseenter', () => {
+      showPanel();
+    });
+
+    dropdown.addEventListener('mouseleave', () => {
+      if (pinned) return;
+      closeTimer = setTimeout(hidePanel, 220);
+    });
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (pinned) {
+        hidePanel();
+      } else {
+        pinned = true;
+        showPanel();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) hidePanel();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hidePanel();
+    });
+  });
+
   // ===== Mobile Search Toggle =====
   const searchToggle = document.getElementById('mobile-search-toggle');
   const mobileSearch = document.getElementById('mobile-search');
